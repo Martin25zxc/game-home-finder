@@ -1,0 +1,90 @@
+using UnityEngine;
+
+public class ClientDrag : MonoBehaviour
+{
+    private bool isDragging = false;
+    private Collider2D lastHouse;
+    private Vector3 offset;
+
+    private Vector3 initialPosition;
+
+
+    void Start()
+    {
+        initialPosition = transform.position;
+    }
+
+    void OnMouseDown()
+    {
+        //Toma el offset entre la posicion del mouse y la del objeto
+        Vector3 mouseWold = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        offset = transform.position - new Vector3(mouseWold.x, mouseWold.y, 0);
+        isDragging = true;
+    }
+
+    void OnMouseDrag()
+    {
+        if (!isDragging) return;
+        //Actualiza la posicion del objeto segun el mouse y el offset
+        Vector3 mouseWold = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        transform.position = new Vector3(mouseWold.x, mouseWold.y, 0) + offset;
+    }
+
+    void OnMouseUp()
+    {
+        //Deja de arrastrar y si hay una casa valida, se posiciona en ella
+        isDragging = false;
+        if (lastHouse != null)
+        {
+            transform.position = lastHouse.transform.position;
+            //Marca la casa como ocupada
+            HouseStatus houseStatus = lastHouse.GetComponent<HouseStatus>();
+            houseStatus.isOccupied = true;
+
+            //Obtiene y notifica al analizador de casas
+            AnalyseHouse analyseHouse = GetComponent<AnalyseHouse>();
+            if (analyseHouse != null)
+            {
+                analyseHouse.onClientMoved(lastHouse);
+            }
+            //Opcional: hacer al cliente hijo de la casa
+            //transform.SetParent(lastHouse.transform);
+        }
+        else
+        {
+            //Si no hay casa valida, vuelve a la posicion inicial
+            transform.position = initialPosition;
+        lastHouse = null;
+        }
+
+    }
+
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("House"))
+        {
+            //Verifica si la casa no esta ocupada
+            HouseStatus houseStatus = collision.GetComponent<HouseStatus>();
+            if (houseStatus != null && !houseStatus.isOccupied)
+            {
+
+                lastHouse = collision;
+            }
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("House"))
+        {
+            //Si sale de la casa, limpia la referencia y marca la casa como no ocupada
+            if (lastHouse == collision)
+            {
+                HouseStatus houseStatus = collision.GetComponent<HouseStatus>();
+                houseStatus.isOccupied = false;
+                lastHouse = null;
+            }
+        }
+    }
+}

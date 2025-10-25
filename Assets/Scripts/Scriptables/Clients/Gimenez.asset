@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clientName: Gimenez
   familyMembers: 2
-  budget: 25000
+  budget: 250000
   hasPets: 0
   hasKids: 0
   needsGarage: 0

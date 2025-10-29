@@ -7,6 +7,7 @@ public class ClientDrag : MonoBehaviour
     private Vector3 offset;
 
     private Vector3 initialPosition;
+    [SerializeField] Camera main;
 
 
     void Start()
@@ -17,7 +18,7 @@ public class ClientDrag : MonoBehaviour
     void OnMouseDown()
     {
         //Toma el offset entre la posicion del mouse y la del objeto
-        Vector3 mouseWold = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 mouseWold = main.ScreenToWorldPoint(Input.mousePosition);
         offset = transform.position - new Vector3(mouseWold.x, mouseWold.y, 0);
         isDragging = true;
     }
@@ -26,7 +27,7 @@ public class ClientDrag : MonoBehaviour
     {
         if (!isDragging) return;
         //Actualiza la posicion del objeto segun el mouse y el offset
-        Vector3 mouseWold = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 mouseWold = main.ScreenToWorldPoint(Input.mousePosition);
         transform.position = new Vector3(mouseWold.x, mouseWold.y, 0) + offset;
     }
 

@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class AnalyseHouse : MonoBehaviour
 {
-    [SerializeField ]ClientData clientData;
+    [SerializeField] ClientData clientData;
+    float matchValue;
 
     
     public void onClientMoved(Collider2D houseCollider)
@@ -11,7 +12,9 @@ public class AnalyseHouse : MonoBehaviour
         HouseData houseData = houseManager.houseData;
         if (houseData != null)
         {
-            comparePreferences(clientData, houseData);
+            matchValue = AnalizerMatch.GetValueMatch(clientData, houseData);
+            Debug.Log("Match value for " + clientData.clientName + " and house " + houseCollider.name + " is: " + matchValue);
+            // comparePreferences(clientData, houseData);
         }
 
     }

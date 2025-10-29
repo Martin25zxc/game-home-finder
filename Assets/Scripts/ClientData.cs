@@ -10,6 +10,9 @@ public class ClientData : ScriptableObject
     public bool hasPets;
     public bool hasKids;
     public bool needsGarage;
+    public int minRooms;
+    public bool wantsGarden;
+    public float? distanceToTransportation;
 
     [Header("Preferences")]
     public string[] nearbyPreferences;

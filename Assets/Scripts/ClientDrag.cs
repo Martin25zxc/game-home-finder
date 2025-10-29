@@ -38,8 +38,8 @@ public class ClientDrag : MonoBehaviour
         {
             transform.position = lastHouse.transform.position;
             //Marca la casa como ocupada
-            HouseStatus houseStatus = lastHouse.GetComponent<HouseStatus>();
-            houseStatus.isOccupied = true;
+            HouseManager houseManager = lastHouse.GetComponent<HouseManager>();
+            houseManager.OccupyHouse();
 
             //Obtiene y notifica al analizador de casas
             AnalyseHouse analyseHouse = GetComponent<AnalyseHouse>();
@@ -65,8 +65,8 @@ public class ClientDrag : MonoBehaviour
         if (collision.CompareTag("House"))
         {
             //Verifica si la casa no esta ocupada
-            HouseStatus houseStatus = collision.GetComponent<HouseStatus>();
-            if (houseStatus != null && !houseStatus.isOccupied)
+            HouseManager houseManager = collision.GetComponent<HouseManager>();
+            if (houseManager != null && !houseManager.IsOccupied)
             {
 
                 lastHouse = collision;
@@ -81,8 +81,8 @@ public class ClientDrag : MonoBehaviour
             //Si sale de la casa, limpia la referencia y marca la casa como no ocupada
             if (lastHouse == collision)
             {
-                HouseStatus houseStatus = collision.GetComponent<HouseStatus>();
-                houseStatus.isOccupied = false;
+                HouseManager houseManager = collision.GetComponent<HouseManager>();
+                houseManager.VacateHouse();
                 lastHouse = null;
             }
         }

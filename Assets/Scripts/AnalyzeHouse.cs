@@ -7,8 +7,8 @@ public class AnalyseHouse : MonoBehaviour
     
     public void onClientMoved(Collider2D houseCollider)
     {
-        HouseStatus houseStatus = houseCollider.GetComponent<HouseStatus>();
-        HouseData houseData = houseStatus.houseData;
+        HouseManager houseManager = houseCollider.GetComponent<HouseManager>();
+        HouseData houseData = houseManager.houseData;
         if (houseData != null)
         {
             comparePreferences(clientData, houseData);

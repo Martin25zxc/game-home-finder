@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3110386412459004479}
   - component: {fileID: 1894274160831217984}
   - component: {fileID: 7360967255889862057}
+  - component: {fileID: 9117202777205155049}
+  - component: {fileID: 7149324426046462462}
   m_Layer: 0
   m_Name: House
   m_TagString: House
@@ -77,9 +79,9 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5310609, g: 0.56953984, b: 0.9622642, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -123,7 +125,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.034489274, y: -0.008622289}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -133,7 +135,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.7242744, y: 0.9827554}
   m_EdgeRadius: 0
 --- !u!114 &7360967255889862057
 MonoBehaviour:
@@ -149,3 +151,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isOccupied: 0
   houseData: {fileID: 0}
+--- !u!114 &9117202777205155049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2670286054417870811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33a375c7b3837b443864c417063a91bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetGrid: {fileID: 0}
+  snapInEditor: 1
+--- !u!114 &7149324426046462462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2670286054417870811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 815e112c59231b14cacbba305b78fe89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

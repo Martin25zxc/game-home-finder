@@ -17,4 +17,6 @@ public class ClientData : ScriptableObject
     [Header("Preferences")]
     public string[] nearbyPreferences;
     public string[] extraPreferences;
+
+    
 }   

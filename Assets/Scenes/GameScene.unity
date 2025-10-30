@@ -1633,7 +1633,7 @@ GameObject:
   - component: {fileID: 958203702}
   m_Layer: 0
   m_Name: GameCamera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2889,6 +2889,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7149324426046462462, guid: 1cec6e8194587ac45a1de117d0c058bb, type: 3}
+      propertyPath: houseData
+      value: 
+      objectReference: {fileID: 11400000, guid: 79f6670c54184e746b729af68b6d9f92, type: 2}
     - target: {fileID: 9117202777205155049, guid: 1cec6e8194587ac45a1de117d0c058bb, type: 3}
       propertyPath: targetGrid
       value: 
@@ -3167,6 +3171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eeb236abc3a5b349b174c0dc40a2935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  main: {fileID: 0}
 --- !u!114 &1320816074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6808,8 +6813,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc70f4499bb2f5748a6d51950667f367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isOccupied: 0
-  houseData: {fileID: 11400000, guid: 79f6670c54184e746b729af68b6d9f92, type: 2}
 --- !u!1001 &290489128509159428
 PrefabInstance:
   m_ObjectHideFlags: 0

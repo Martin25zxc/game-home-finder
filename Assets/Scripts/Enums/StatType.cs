@@ -1,0 +1,5 @@
+public enum StatType
+{
+    Prestige,
+    BossApproval,
+}

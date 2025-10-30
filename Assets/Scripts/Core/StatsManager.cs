@@ -93,10 +93,11 @@ public class StatsManager : MonoBehaviour
     /// Venta de vivienda: aplicá cambios a varios stats de una.
     /// Ej: prestigeDelta01=+0.08f, bossDelta01=+0.05f
     /// </summary>
-    public void ApplySaleOutcome(float prestigeDelta01, float bossDelta01)
+    public void ApplySaleOutcome(float prestigeDelta01, float bossDelta01, float financialHealthDelta01)
     {
         ApplyDelta01(StatType.Prestige, prestigeDelta01);
         ApplyDelta01(StatType.BossApproval, bossDelta01);
+        ApplyDelta01(StatType.FinancialHealth, financialHealthDelta01);
     }
 
     /// <summary>

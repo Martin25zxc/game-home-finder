@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class ClientDrag : MonoBehaviour
 {
@@ -38,16 +39,23 @@ public class ClientDrag : MonoBehaviour
         if (lastHouse != null)
         {
             transform.position = lastHouse.transform.position;
-            //Marca la casa como ocupada
-            HouseManager houseManager = lastHouse.GetComponent<HouseManager>();
-            houseManager.OccupyHouse();
+
 
             //Obtiene y notifica al analizador de casas
+            float matchResult = 0f;
             AnalyseHouse analyseHouse = GetComponent<AnalyseHouse>();
             if (analyseHouse != null)
             {
-                analyseHouse.onClientMoved(lastHouse);
+                matchResult = analyseHouse.onClientMoved(lastHouse);
             }
+
+            if (matchResult > 0f)
+            {
+                //Marca la casa como ocupada
+                HouseManager houseManager = lastHouse.GetComponent<HouseManager>();
+                houseManager.OccupyHouse();
+            }
+
             //Opcional: hacer al cliente hijo de la casa
             //transform.SetParent(lastHouse.transform);
         }
@@ -55,7 +63,7 @@ public class ClientDrag : MonoBehaviour
         {
             //Si no hay casa valida, vuelve a la posicion inicial
             transform.position = initialPosition;
-        lastHouse = null;
+            lastHouse = null;
         }
 
     }

@@ -24,7 +24,18 @@ public class HouseManager : MonoBehaviour
         houseCanvas.enabled = false;
     }
 
+    void OnMouseEnter()
+    {
+        if (!isOccupied)
+        {
+            CursorManager.Instance.SetInteractWithHouse();
+        }
+    }
 
+    void OnMouseExit()
+    {
+        CursorManager.Instance.SetDefault();
+    }
 
     public void OccupyHouse()
     {
@@ -48,5 +59,8 @@ public class HouseManager : MonoBehaviour
         houseCanvas.enabled = !houseCanvas.enabled;
     }
 
-   
+    public void ReactToScore (float score){
+        //Aqui se pueden agregar reacciones visuales segun el score obtenido
+        Debug.Log("House " + gameObject.name + " received a score of: " + score);
+    }
 }

@@ -19,6 +19,7 @@ public class ClientDrag : MonoBehaviour
     void OnMouseDown()
     {
         //Toma el offset entre la posicion del mouse y la del objeto
+        Debug.Log("Mouse Down on Client");
         Vector3 mouseWold = main.ScreenToWorldPoint(Input.mousePosition);
         offset = transform.position - new Vector3(mouseWold.x, mouseWold.y, 0);
         isDragging = true;

@@ -29,7 +29,7 @@ public class SetPanelClient : MonoBehaviour
     void SetDetails()
     {
         clientNameText.text = clientData.clientName;
-        budgetText.text = "que se yo"; //clientData.budget.ToString("F2") + " $";
+        budgetText.text = "$ " + clientData.budget.ToString();
         busText.text = clientData.distanceToTransportation.HasValue ? clientData.distanceToTransportation.Value + " km" : "";
         roomsText.text = clientData.minRooms.ToString();
         if (!clientData.needsGarage)

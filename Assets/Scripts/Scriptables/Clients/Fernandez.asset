@@ -16,6 +16,10 @@ MonoBehaviour:
   familyMembers: 4
   budget: 50000
   hasPets: 1
+  hasKids: 0
+  needsGarage: 0
+  minRooms: 4
+  wantsGarden: 0
   nearbyPreferences:
   - school
   - market

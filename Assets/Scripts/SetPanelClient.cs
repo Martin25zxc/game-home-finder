@@ -12,7 +12,8 @@ public class SetPanelClient : MonoBehaviour
     private Image petsImage;
     private Image gardenImage;
     private Image busImage;
-    [SerializeField]private ClientData clientData;
+    [SerializeField] private ClientData clientData;
+    
     void Start()
     {
         clientNameText = transform.Find("client").GetComponentInChildren<TextMeshProUGUI>();

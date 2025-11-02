@@ -13,7 +13,6 @@ public class AnalyseHouse : MonoBehaviour
 
         if (houseData == null) return 0f;
         if (houseData != null)
-
             matchValue = AnalizerMatch.GetValueMatch(clientData, houseData);
         Debug.Log("Match value for " + clientData.clientName + " and house " + houseCollider.name + " is: " + matchValue);
         return matchValue;

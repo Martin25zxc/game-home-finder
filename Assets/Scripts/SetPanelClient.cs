@@ -15,7 +15,7 @@ public class SetPanelClient : MonoBehaviour
     [SerializeField]private ClientData clientData;
     void Start()
     {
-        clientNameText = transform.Find("ClientName").GetComponent<TextMeshProUGUI>();
+        clientNameText = transform.Find("client").GetComponentInChildren<TextMeshProUGUI>();
         budgetText = transform.Find("budget").GetComponentInChildren<TextMeshProUGUI>();
         busText = transform.Find("bus").GetComponentInChildren<TextMeshProUGUI>();
         roomsText = transform.Find("rooms").GetComponentInChildren<TextMeshProUGUI>();

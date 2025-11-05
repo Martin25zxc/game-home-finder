@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rooms: 3
   price: 45000
-  hasGarage: 1
+  hasGarage: 0
   hasGarden: 0
-  allowsPets: 1
+  allowsPets: 0
   distanceToTransportation: 300
   nearbyLocations:
   - hospital

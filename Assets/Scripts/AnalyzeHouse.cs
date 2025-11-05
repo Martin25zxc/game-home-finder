@@ -16,21 +16,8 @@ public class AnalyseHouse : MonoBehaviour
             matchValue = AnalizerMatch.GetValueMatch(clientData, houseData);
         Debug.Log("Match value for " + clientData.clientName + " and house " + houseCollider.name + " is: " + matchValue);
         return matchValue;
-        // comparePreferences(clientData, houseData);
+    
     }
 
 
-    void comparePreferences(ClientData client, HouseData house)
-    {
-        //Comparar las preferencias del cliente con las caracteristicas de la casa
-
-        if (client.budget >= house.price)
-        {
-            Debug.Log("La casa esta dentro del presupuesto del cliente.");
-        }
-        else
-        {
-            Debug.Log("La casa excede el presupuesto del cliente.");
-        }
-    }
 }

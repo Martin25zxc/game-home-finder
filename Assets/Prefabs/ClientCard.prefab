@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1413192639946745280}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: garden
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 9070083314206580717}
   - component: {fileID: 3980807865759660673}
   - component: {fileID: 2572501125905624008}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: busIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,7 +122,7 @@ GameObject:
   - component: {fileID: 7955200213289989306}
   - component: {fileID: 3826494933883385530}
   - component: {fileID: 4516093696484222721}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: budgetIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7852821093825634190}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: garage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -233,7 +233,7 @@ GameObject:
   - component: {fileID: 442517072040345871}
   - component: {fileID: 4195887165566395664}
   - component: {fileID: 5953980853595562984}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: gardenIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -306,7 +306,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1944911623861404485}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: bus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -343,7 +343,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1857649198154027660}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: client
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -380,7 +380,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1748507454298678408}
   - component: {fileID: 6927067825814108939}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -470,7 +470,7 @@ GameObject:
   - component: {fileID: 2066742445252355243}
   - component: {fileID: 6499277009211028865}
   - component: {fileID: 4503292808261848043}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -543,7 +543,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5361780775712190982}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: patience
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -575,7 +575,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5508251641290004789}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: budget
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -614,7 +614,7 @@ GameObject:
   - component: {fileID: 6055663375775257443}
   - component: {fileID: 1915839730084372336}
   - component: {fileID: 8791613030272509712}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: busTXT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -750,7 +750,7 @@ GameObject:
   - component: {fileID: 5521911405884650655}
   - component: {fileID: 92514507140300}
   - component: {fileID: 8403637438474665977}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: garageIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -830,7 +830,8 @@ GameObject:
   - component: {fileID: 1217320983413184763}
   - component: {fileID: 763756248799489049}
   - component: {fileID: 2996439355046675766}
-  m_Layer: 6
+  - component: {fileID: 3817573169663258538}
+  m_Layer: 5
   m_Name: ClientCard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1013,6 +1014,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &3817573169663258538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa87bde57a891624fba4f06eb3f87509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4731242195851499420
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,7 +1037,7 @@ GameObject:
   - component: {fileID: 7204287326588116214}
   - component: {fileID: 6157357957201413365}
   - component: {fileID: 6056327826763154889}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: budgetTXT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1160,7 +1173,7 @@ GameObject:
   - component: {fileID: 4481334904032509696}
   - component: {fileID: 129930247095072609}
   - component: {fileID: 3933053114851010965}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: ClientName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1296,7 +1309,7 @@ GameObject:
   - component: {fileID: 1929875395151446862}
   - component: {fileID: 9182686046917986896}
   - component: {fileID: 2175478546903118861}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1371,7 +1384,7 @@ GameObject:
   - component: {fileID: 421647922867883680}
   - component: {fileID: 2376612727221977583}
   - component: {fileID: 3772509211379452486}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: roomsTXT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1505,7 +1518,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6814934346671210756}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1541,7 +1554,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5031859665557726592}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: pets
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1579,7 +1592,7 @@ GameObject:
   - component: {fileID: 778611684993468623}
   - component: {fileID: 4471541276149380298}
   - component: {fileID: 625290213046111368}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: petsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1652,7 +1665,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6801260477118750230}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: rooms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1691,7 +1704,7 @@ GameObject:
   - component: {fileID: 46824959737365665}
   - component: {fileID: 4156392817775722020}
   - component: {fileID: 4057165239493036142}
-  m_Layer: 6
+  m_Layer: 5
   m_Name: roomsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

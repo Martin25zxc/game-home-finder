@@ -9,11 +9,15 @@ public class CursorManager : MonoBehaviour
     public Texture2D cursorHouse;
     public Texture2D cursorUI;
     public Texture2D cursorBlocked;
+    public Texture2D cursorCardHover;
+    public Texture2D cursorCardGrab;
 
     [Header("Configuración general")]
     public Vector2 hotspot = Vector2.zero;
     public CursorMode cursorMode = CursorMode.Auto;
     public bool hideSystemCursor = false;
+
+    private bool isDragging = false;
 
     private void Awake()
     {
@@ -32,6 +36,7 @@ public class CursorManager : MonoBehaviour
 
     void Start()
     {
+        // Ocultar cursor del sistema si está configurado
         if (hideSystemCursor)
         {
             Cursor.visible = false;
@@ -42,14 +47,23 @@ public class CursorManager : MonoBehaviour
         }
     }
 
+    // Métodos para cambiar el cursor
     public void SetDefault()
     {
         Cursor.SetCursor(cursorDefault, hotspot, cursorMode);
     }
 
-    public void SetInteractWithHouse()
+    // Hover sobre una casa
+    public void SetHouseHover()
     {
+        if (isDragging) return;
         Cursor.SetCursor(cursorHouse, hotspot, cursorMode);
+    }
+
+    public void SetHouseExit()
+    {
+        if (isDragging) return;
+        SetDefault();
     }
 
     public void SetUI()
@@ -60,6 +74,24 @@ public class CursorManager : MonoBehaviour
     public void SetBlocked()
     {
         Cursor.SetCursor(cursorBlocked, hotspot, cursorMode);
+    }
+
+    // Hover sobre una carta de cliente
+    public void SetCardHover()
+    {
+        Cursor.SetCursor(cursorCardHover, hotspot, cursorMode);
+    }
+    // Al agarrar una carta de cliente
+    public void SetCardGrab()
+    {
+        isDragging = true;
+        Cursor.SetCursor(cursorCardGrab, hotspot, cursorMode);
+    }
+    // Al soltar una carta de cliente
+    public void ReleaseCard()
+    {
+        isDragging = false;
+        SetCardHover();
     }
 
     public void HideCursor(bool state)

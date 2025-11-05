@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HouseManager : MonoBehaviour
 {
@@ -10,13 +11,20 @@ public class HouseManager : MonoBehaviour
     public bool IsOccupied => isOccupied;
     [SerializeField] GameObject vacancyIcon;
     [SerializeField] Canvas houseCanvas;
-    [SerializeField] TextMeshProUGUI dataDisplay;
+
+    [Tooltip("Grid elements to display house data")]
+    [SerializeField] TextMeshProUGUI priceDisplay;
+    [SerializeField] TextMeshProUGUI roomDisplay;
+    [SerializeField] Image garageIcon;
+    [SerializeField] Image petIcon;
+    [SerializeField] Image gardenIcon;
+    [SerializeField] Image specialIcon;
+
 
     void Start()
     {
-        if (houseData != null && dataDisplay != null)
+        if (houseData != null)
         {
-
             SetDataDisplay();
         }
         isOccupied = false;
@@ -28,13 +36,13 @@ public class HouseManager : MonoBehaviour
     {
         if (!isOccupied)
         {
-            CursorManager.Instance.SetInteractWithHouse();
+            CursorManager.Instance.SetHouseHover();
         }
     }
 
     void OnMouseExit()
     {
-        CursorManager.Instance.SetDefault();
+        CursorManager.Instance.SetHouseExit();
     }
 
     public void OccupyHouse()
@@ -51,7 +59,11 @@ public class HouseManager : MonoBehaviour
 
     void SetDataDisplay()
     {
-        dataDisplay.text = houseData.GetHouseInfo("ES");
+        priceDisplay.text = "$" + houseData.price.ToString();
+        roomDisplay.text = houseData.rooms.ToString();
+        garageIcon.color = GetStatusColor(houseData.hasGarage);
+        gardenIcon.color = GetStatusColor(houseData.hasGarden);
+        petIcon.color = GetStatusColor(houseData.allowsPets);
     }
 
     public void ShowInfo()
@@ -59,7 +71,12 @@ public class HouseManager : MonoBehaviour
         houseCanvas.enabled = !houseCanvas.enabled;
     }
 
-    public void ReactToScore (float score){
+    Color GetStatusColor(bool status)
+    {
+        return status ? Color.white : Color.black;
+    }
+    public void ReactToScore(float score)
+    {
         //Aqui se pueden agregar reacciones visuales segun el score obtenido
         Debug.Log("House " + gameObject.name + " received a score of: " + score);
     }

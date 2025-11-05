@@ -5,7 +5,7 @@ public class AnalyseHouse : MonoBehaviour
     [SerializeField] ClientData clientData;
     float matchValue;
 
-
+    public void SetClientData(ClientData value) { clientData = value; }
     public float onClientMoved(Collider2D houseCollider)
     {
         HouseManager houseManager = houseCollider.GetComponent<HouseManager>();

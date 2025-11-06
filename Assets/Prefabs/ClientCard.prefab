@@ -831,6 +831,7 @@ GameObject:
   - component: {fileID: 763756248799489049}
   - component: {fileID: 2996439355046675766}
   - component: {fileID: 3817573169663258538}
+  - component: {fileID: 4947778454137815040}
   m_Layer: 5
   m_Name: ClientCard
   m_TagString: Untagged
@@ -1024,6 +1025,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa87bde57a891624fba4f06eb3f87509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4947778454137815040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c40a5fc1d4e92844eb17b41df9414311, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &4731242195851499420

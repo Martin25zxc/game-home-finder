@@ -9,6 +9,9 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     private Canvas canvas;
     private Collider2D lastHouse;
     private Vector3 initialPosition;
+    private GameObject card;
+    GameObject spriteBody;
+    Camera mainCamera;
     GameObject parent;
 
 
@@ -20,12 +23,19 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         
         canvas = GetComponentInParent<Canvas>();
         parent = transform.parent.gameObject;
+        card = transform.Find("card").gameObject;
+        spriteBody = transform.Find("SpriteBody").gameObject;
+        mainCamera = Camera.main;
     }
 
-    
+    void Update()
+    {
+        spriteBody.transform.localScale = 5/mainCamera.orthographicSize * new Vector3(50, 50, 50);
+    }
     public void OnBeginDrag(PointerEventData eventData)
     {
         transform.SetAsLastSibling();
+        card.SetActive(false);
     }
 
     
@@ -44,7 +54,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
         RaycastHit2D hit = Physics2D.Raycast(worldPoint, Vector2.zero);
 
-        if (hit.collider != null)
+        if (hit.collider != null && hit.collider.CompareTag("House"))
         {
             Debug.Log("La tarjeta fue soltada sobre el una casa: " + hit.collider.gameObject.name);
             HandleObjectHit(hit.collider.gameObject);
@@ -53,6 +63,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         {
             Debug.Log("Soltada fuera de las casas.");
             transform.SetParent(parent.transform);
+            card.SetActive(true);
         }
     }
     private void HandleObjectHit(GameObject targetObject)
@@ -68,6 +79,8 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         {
             HouseManager houseManager = targetObject.GetComponent<HouseManager>();
             houseManager.OccupyHouse();
+            // transform.SetParent(targetObject.transform);
+            // transform.localPosition = Vector3.zero;
         }
     }
 }

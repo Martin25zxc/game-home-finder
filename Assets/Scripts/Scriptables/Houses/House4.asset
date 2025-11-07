@@ -15,7 +15,7 @@ MonoBehaviour:
   rooms: 5
   price: 40000
   hasGarage: 1
-  hasGarden: 0
+  hasGarden: 1
   allowsPets: 1
   distanceToTransportation: 0
   nearbyLocations: []

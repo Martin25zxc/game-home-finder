@@ -1463,6 +1463,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7149324426046462462, guid: 1cec6e8194587ac45a1de117d0c058bb, type: 3}
+      propertyPath: houseData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3f478ce9c9501494d9096f2bd2899952, type: 2}
     - target: {fileID: 8279426611166764229, guid: 1cec6e8194587ac45a1de117d0c058bb, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

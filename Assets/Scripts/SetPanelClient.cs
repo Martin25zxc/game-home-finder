@@ -8,6 +8,7 @@ public class SetPanelClient : MonoBehaviour
     private TextMeshProUGUI budgetText;
     private TextMeshProUGUI busText;
     private TextMeshProUGUI roomsText;
+    private GameObject card;
     private Image carImage;
     private Image petsImage;
     private Image gardenImage;
@@ -18,14 +19,15 @@ public class SetPanelClient : MonoBehaviour
     
     void Start()
     {
-        clientNameText = transform.Find("client").GetComponentInChildren<TextMeshProUGUI>();
-        budgetText = transform.Find("budget").GetComponentInChildren<TextMeshProUGUI>();
-        busText = transform.Find("bus").GetComponentInChildren<TextMeshProUGUI>();
-        roomsText = transform.Find("rooms").GetComponentInChildren<TextMeshProUGUI>();
-        carImage = transform.Find("garage").GetComponentInChildren<Image>();
-        petsImage = transform.Find("pets").GetComponentInChildren<Image>();
-        gardenImage = transform.Find("garden").GetComponentInChildren<Image>();
-        busImage = transform.Find("bus").GetComponentInChildren<Image>();
+        card = transform.Find("card").gameObject;
+        clientNameText = card.transform.Find("client").GetComponentInChildren<TextMeshProUGUI>();
+        budgetText = card.transform.Find("budget").GetComponentInChildren<TextMeshProUGUI>();
+        busText = card.transform.Find("bus").GetComponentInChildren<TextMeshProUGUI>();
+        roomsText = card.transform.Find("rooms").GetComponentInChildren<TextMeshProUGUI>();
+        carImage = card.transform.Find("garage").GetComponentInChildren<Image>();
+        petsImage = card.transform.Find("pets").GetComponentInChildren<Image>();
+        gardenImage = card.transform.Find("garden").GetComponentInChildren<Image>();
+        busImage = card.transform.Find("bus").GetComponentInChildren<Image>();
         SetDetails();
     }
 

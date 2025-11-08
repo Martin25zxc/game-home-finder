@@ -20,7 +20,7 @@ public class MoneyDisplay : MonoBehaviour
     [SerializeField] private Color negativeColor = new(0.9f, 0.2f, 0.2f);
     [SerializeField] private Color neutralColor = new(0.15f, 0.7f, 0.15f);
 
-    private long currentAmount;
+    private float currentAmount;
     private Coroutine animCo;
     private bool subscribed;
     private static readonly CultureInfo esAR = CultureInfo.GetCultureInfo("es-AR");
@@ -80,7 +80,7 @@ public class MoneyDisplay : MonoBehaviour
     }
 
     //Reaccion al cambio de balance, cambiando el texto
-    void HandleBalanceChanged(long newAmount)
+    void HandleBalanceChanged(float newAmount)
     {
         if (amountText == null) return;
 
@@ -92,7 +92,7 @@ public class MoneyDisplay : MonoBehaviour
         currentAmount = newAmount;
     }
 
-    IEnumerator AnimateValue(long fromAmount, long toAmount, Color tint)
+    IEnumerator AnimateValue(float fromAmount, float toAmount, Color tint)
     {
         if (amountText == null) yield break;
 
@@ -127,7 +127,7 @@ public class MoneyDisplay : MonoBehaviour
         animCo = null;
     }
 
-    private string FormatMoney(long amount)
+    private string FormatMoney(float amount)
     {
         float value = amount;
         // C0 sin decimales!

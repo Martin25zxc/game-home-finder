@@ -7,7 +7,7 @@ public class timerDemo : MonoBehaviour
     Slider slider;
     float timeLeft = 60f;
     float deathDuration = 2f;
-    
+
     void Start()
     {
         slider = GetComponentInChildren<Slider>();
@@ -35,6 +35,7 @@ public class timerDemo : MonoBehaviour
             yield return null;
         }
         yield return null;
+        StatsManager.Instance.RemovePercent(StatType.Prestige, 0.05f);
         Destroy(gameObject);
     }
 }

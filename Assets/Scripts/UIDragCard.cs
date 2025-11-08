@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem; 
+using UnityEngine.InputSystem;
 
 
 public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
@@ -14,24 +14,24 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
     void Awake()
     {
-        
+
         rectTransform = GetComponent<RectTransform>();
 
-        
+
         canvas = GetComponentInParent<Canvas>();
         parent = transform.parent.gameObject;
     }
 
-    
+
     public void OnBeginDrag(PointerEventData eventData)
     {
         transform.SetAsLastSibling();
     }
 
-    
+
     public void OnDrag(PointerEventData eventData)
     {
-        transform.SetParent(canvas.transform); 
+        transform.SetParent(canvas.transform);
         transform.position = Input.mousePosition;
         rectTransform.anchoredPosition += eventData.delta / canvas.scaleFactor;
     }
@@ -68,6 +68,10 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         {
             HouseManager houseManager = targetObject.GetComponent<HouseManager>();
             houseManager.OccupyHouse();
+            var houseData = houseManager.houseData;
+
+            EconomyManager.Instance.Add(houseData.price * 0.1f);
+            StatsManager.Instance.AddPercent(StatType.Prestige, 0.1f);
         }
     }
 }

@@ -4,8 +4,8 @@ using UnityEngine;
 public class EconomyManager : MonoBehaviour
 {
     public static EconomyManager Instance { get; private set; }
-    [SerializeField] private long balance = 0;
-    public event Action<long> OnBalanceChanged;
+    [SerializeField] private float balance = 0;
+    public event Action<float> OnBalanceChanged;
 
     void Awake()
     {
@@ -22,14 +22,14 @@ public class EconomyManager : MonoBehaviour
         OnBalanceChanged?.Invoke(balance);
     }
 
-    public long GetBalance() => balance;
+    public float GetBalance() => balance;
 
-    public void Add(long amount)
+    public void Add(float amount)
     {
         balance += amount;
         OnBalanceChanged?.Invoke(balance);
     }
-    public bool TrySpend(long cost)
+    public bool TrySpend(float cost)
     {
         if (balance < cost)
             return false;

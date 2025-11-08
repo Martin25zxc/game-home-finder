@@ -25,22 +25,26 @@ public class StatsDemoButtons : MonoBehaviour
 
     public void MatchIdeal()
     {
+        EconomyManager.Instance.Add(50000);
         StatsManager.Instance.ApplySaleOutcome(idealPrestige, idealBoss, idealFinancialHealth);
     }
 
     public void MatchAlgoSirve()
     {
+        EconomyManager.Instance.Add(30000);
         StatsManager.Instance.ApplySaleOutcome(okPrestige, okBoss, okFinancialHealth);
     }
 
     public void CompraMarketing()
     {
-        StatsManager.Instance.ApplyItemTo(StatType.Prestige, marketingBoost);
+        if (EconomyManager.Instance.TrySpend(3100))
+            StatsManager.Instance.ApplyItemTo(StatType.Prestige, marketingBoost);
     }
 
     public void CompraCatering()
     {
-        StatsManager.Instance.ApplyItemTo(StatType.BossApproval, cateringBoost);
+        if (EconomyManager.Instance.TrySpend(3200))
+            StatsManager.Instance.ApplyItemTo(StatType.BossApproval, cateringBoost);
     }
 
     public void ProblemasConElJefe()
@@ -55,7 +59,8 @@ public class StatsDemoButtons : MonoBehaviour
 
     public void SaldarDeuda()
     {
-        StatsManager.Instance.ApplyItemTo(StatType.FinancialHealth, financialHealthBoost);
+        if (EconomyManager.Instance.TrySpend(3300))
+            StatsManager.Instance.ApplyItemTo(StatType.FinancialHealth, financialHealthBoost);
     }
 
     public void ContraerDeuda()

@@ -20,7 +20,6 @@ public class StatsManager : MonoBehaviour
 
     private void Awake()
     {
-        Debug.Log("Creandooo.");
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
 
@@ -30,10 +29,6 @@ public class StatsManager : MonoBehaviour
             if (!statsDictionary.ContainsKey(entry.type))
             {
                 statsDictionary.Add(entry.type, entry.channel);
-            }
-            else
-            {
-                Debug.LogWarning($"[StatsManager] Tipo duplicado en lista: {entry.type}");
             }
         }
 

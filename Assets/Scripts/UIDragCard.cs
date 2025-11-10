@@ -79,8 +79,10 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         {
             HouseManager houseManager = targetObject.GetComponent<HouseManager>();
             houseManager.OccupyHouse();
-            // transform.SetParent(targetObject.transform);
-            // transform.localPosition = Vector3.zero;
+            GameObject panel = targetObject.transform.Find("PersonCanvas").gameObject;
+            transform.SetParent(panel.transform);
+            transform.localPosition = Vector3.zero;
+            transform.localScale = .01f*transform.localScale;
         }
     }
 }

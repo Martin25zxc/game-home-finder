@@ -7,4 +7,8 @@ public class HudManager : MonoBehaviour
     {
         SceneManager.LoadScene("MainMenu");
     }
+    public void ContinueToMenu()
+    {
+        SceneManager.LoadScene("VictoryMenu");
+    }
 }

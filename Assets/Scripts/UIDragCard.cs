@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-
-
 public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     private RectTransform rectTransform;
@@ -13,13 +11,10 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     GameObject spriteBody;
     Camera mainCamera;
     GameObject parent;
-
-
     void Awake()
     {
 
         rectTransform = GetComponent<RectTransform>();
-
 
         canvas = GetComponentInParent<Canvas>();
         parent = transform.parent.gameObject;
@@ -82,7 +77,16 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             var houseData = houseManager.houseData;
 
             EconomyManager.Instance.Add(houseData.price * 0.1f);
-            StatsManager.Instance.AddPercent(StatType.Prestige, 0.1f);
+            StatsManager.Instance.AddPercent(StatType.Prestige, 0.08f);
+
+            var timer = GetComponent<timerDemo>();
+            if (timer != null)
+            {
+                timer.CompleteAssignmentAndDispose();
+            }
+
+            if (spriteBody != null) spriteBody.SetActive(false);
+            Destroy(gameObject);
         }
     }
 }

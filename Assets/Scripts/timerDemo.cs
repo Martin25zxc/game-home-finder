@@ -5,37 +5,60 @@ using System.Collections;
 public class timerDemo : MonoBehaviour
 {
     Slider slider;
-    float timeLeft = 60f;
-    float deathDuration = 2f;
+    [SerializeField] float timeLeft = 60f;
+    [SerializeField] float deathDuration = 2f;
+
+    bool completed;
+    bool destroying;
 
     void Start()
     {
         slider = GetComponentInChildren<Slider>();
+        if (slider != null) slider.maxValue = timeLeft;
     }
-
     // Update is called once per frame
     void Update()
     {
+        if (completed || destroying)
+            return;
+
         timeLeft -= Time.deltaTime;
-        slider.value = timeLeft;
+        if (slider != null)
+            slider.value = timeLeft;
+
         if (timeLeft <= 0f)
         {
-            StartCoroutine(Destroy());
+            StartCoroutine(DestroyRoutine(true));
         }
     }
 
-    private IEnumerator Destroy()
+    public void CompleteAssignmentAndDispose()
     {
+        if (completed || destroying) return;
+        completed = true;
+        StartCoroutine(DestroyRoutine(false));
+    }
+
+    private IEnumerator DestroyRoutine(bool applyPenalty)
+    {
+        if (destroying) yield break;
+        destroying = true;
+
         float elapsed = 0f;
+        var startScale = transform.localScale;
         while (elapsed < deathDuration)
         {
             elapsed += Time.deltaTime;
-            float scale = Mathf.Lerp(1f, 0f, elapsed / deathDuration);
-            transform.localScale = new Vector3(scale, 1f, scale);
+            float scale = Mathf.Clamp01(elapsed / deathDuration);
+            transform.localScale = Vector3.Lerp(startScale, Vector3.zero, scale);
             yield return null;
         }
-        yield return null;
-        StatsManager.Instance.RemovePercent(StatType.Prestige, 0.05f);
+
+        if (applyPenalty)
+        {
+            StatsManager.Instance.RemovePercent(StatType.Prestige, 0.05f);
+        }
+
         Destroy(gameObject);
     }
 }

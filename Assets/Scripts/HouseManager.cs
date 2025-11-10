@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class HouseManager : MonoBehaviour
 {
@@ -20,26 +21,31 @@ public class HouseManager : MonoBehaviour
     [SerializeField] Image gardenIcon;
     [SerializeField] Image specialIcon;
 
+    [Header("Respawn")]
+    [SerializeField] private float respawnTime = 12f;
+
+    private Collider2D col;
+    private SpriteRenderer sr;
+
+    void Awake()
+    {
+        col = GetComponent<Collider2D>();
+        sr = GetComponent<SpriteRenderer>();
+    }
 
     void Start()
     {
-        if (houseData != null)
-        {
-            SetDataDisplay();
-        }
+        if (houseData != null) SetDataDisplay();
         isOccupied = false;
-        vacancyIcon.SetActive(true);
-        houseCanvas.enabled = false;
+        if (vacancyIcon != null) vacancyIcon.SetActive(true);
+        if (houseCanvas != null) houseCanvas.enabled = false;
     }
 
     void OnMouseEnter()
     {
         if (!isOccupied)
-        {
             CursorManager.Instance.SetHouseHover();
-        }
     }
-
     void OnMouseExit()
     {
         CursorManager.Instance.SetHouseExit();
@@ -48,36 +54,71 @@ public class HouseManager : MonoBehaviour
     public void OccupyHouse()
     {
         isOccupied = true;
-        vacancyIcon.SetActive(false);
+        if (vacancyIcon != null) vacancyIcon.SetActive(false);
+
+        // Desactivar interaccion visual
+        if (col != null) col.enabled = false;
+        if (sr != null) sr.color = new Color(1, 1, 1, 0.35f);
+
+        if (houseCanvas != null) houseCanvas.enabled = false;
+
+        StartCoroutine(ReviveRoutine());
     }
 
     public void VacateHouse()
     {
         isOccupied = false;
-        vacancyIcon.SetActive(true);
+        if (vacancyIcon != null) vacancyIcon.SetActive(true);
+        if (col != null) col.enabled = true;
+        if (sr != null) sr.color = Color.white;
     }
 
-    void SetDataDisplay()
+    private IEnumerator ReviveRoutine()
     {
-        priceDisplay.text = "$" + houseData.price.ToString();
-        roomDisplay.text = houseData.rooms.ToString();
-        garageIcon.color = GetStatusColor(houseData.hasGarage);
-        gardenIcon.color = GetStatusColor(houseData.hasGarden);
-        petIcon.color = GetStatusColor(houseData.allowsPets);
+        yield return new WaitForSeconds(respawnTime);
+
+        AssignEasyHouseData();
+        VacateHouse();
+        SetDataDisplay();
+    }
+
+    private void SetDataDisplay()
+    {
+        if (houseData == null) return;
+        if (priceDisplay != null) priceDisplay.text = "$" + houseData.price.ToString();
+        if (roomDisplay != null) roomDisplay.text = houseData.rooms.ToString();
+        if (garageIcon != null) garageIcon.color = GetStatusColor(houseData.hasGarage);
+        if (gardenIcon != null) gardenIcon.color = GetStatusColor(houseData.hasGarden);
+        if (petIcon != null) petIcon.color = GetStatusColor(houseData.allowsPets);
     }
 
     public void ShowInfo()
     {
-        houseCanvas.enabled = !houseCanvas.enabled;
+        if (houseCanvas != null) houseCanvas.enabled = !houseCanvas.enabled;
     }
 
-    Color GetStatusColor(bool status)
+    private Color GetStatusColor(bool status)
     {
         return status ? Color.white : Color.black;
     }
+
     public void ReactToScore(float score)
     {
         //Aqui se pueden agregar reacciones visuales segun el score obtenido
         Debug.Log("House " + gameObject.name + " received a score of: " + score);
+    }
+
+    private void AssignEasyHouseData()
+    {
+        var clone = ScriptableObject.CreateInstance<HouseData>();
+        float rand = Random.Range(0.7f, 1.1f);
+        clone.price = Mathf.RoundToInt(houseData.price * rand);
+        int isPositive = Random.Range(0, 1);
+        clone.rooms = Mathf.Max(1, houseData.rooms + (isPositive == 0 ? -1 : 1));
+        clone.hasGarage = houseData.hasGarage;
+        clone.hasGarden = houseData.hasGarden;
+        clone.allowsPets = houseData.allowsPets;
+        clone.distanceToTransportation = Mathf.Min(houseData.distanceToTransportation, 8);
+        houseData = clone;
     }
 }

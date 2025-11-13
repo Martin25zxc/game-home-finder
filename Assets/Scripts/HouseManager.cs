@@ -113,8 +113,9 @@ public class HouseManager : MonoBehaviour
         var clone = ScriptableObject.CreateInstance<HouseData>();
         float rand = Random.Range(0.7f, 1.1f);
         clone.price = Mathf.RoundToInt(houseData.price * rand);
-        int isPositive = Random.Range(0, 1);
-        clone.rooms = Mathf.Max(1, houseData.rooms + (isPositive == 0 ? -1 : 1));
+        int roomsModifier = Random.Range(0, 3);
+
+        clone.rooms = Mathf.Max(1, houseData.rooms + (roomsModifier == 0 ? -1 : (roomsModifier == 1 ? 1 : 0)));
         clone.hasGarage = houseData.hasGarage;
         clone.hasGarden = houseData.hasGarden;
         clone.allowsPets = houseData.allowsPets;

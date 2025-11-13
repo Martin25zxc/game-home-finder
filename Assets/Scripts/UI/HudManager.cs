@@ -5,9 +5,10 @@ public class HudManager : MonoBehaviour
 {
     public void ExitGame()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }
-    public void ContinueToMenu()
+    public void ContinueToVictoryMenu()
     {
         SceneManager.LoadScene("VictoryMenu");
     }

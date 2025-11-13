@@ -77,7 +77,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             var houseData = houseManager.houseData;
 
             EconomyManager.Instance.Add(houseData.price * 0.1f);
-            StatsManager.Instance.AddPercent(StatType.Prestige, 0.08f);
+            StatsManager.Instance.ApplySaleOutcome(0.08f, 0.07f, 0.05f);
 
             var timer = GetComponent<timerDemo>();
             if (timer != null)

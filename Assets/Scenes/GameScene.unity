@@ -6540,7 +6540,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1455552985}
         m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
-        m_MethodName: ContinueToMenu
+        m_MethodName: ContinueToVictoryMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7195,7 +7195,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1913545548}
         m_TargetAssemblyTypeName: StatsPayButtons, Assembly-CSharp
-        m_MethodName: PayPrestige
+        m_MethodName: PayBossApproval
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8456,7 +8456,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1913545548}
         m_TargetAssemblyTypeName: StatsPayButtons, Assembly-CSharp
-        m_MethodName: PayPrestige
+        m_MethodName: PayFinancialHealth
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

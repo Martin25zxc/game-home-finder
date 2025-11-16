@@ -19,14 +19,14 @@ public static class DialogueDatabase
             "prestigio_bajo_02",
             DialogueGroup.PrestigioBajo,
             DialogueSpeaker.ProtagonistThought,
-            "No, no, nooo, el jefe me va a matar si sigo así."
+            "No, no, nooo, el jefe me va a matar si sigo así"
         ),
 
         new DialogueEntry(
             "prestigio_bajo_03",
             DialogueGroup.PrestigioBajo,
             DialogueSpeaker.ProtagonistThought,
-            "¿Por qué no estoy logrando cerrar nada? ¡Dale, pensá!"
+            "¿Por qué no estoy logrando cerrar nada? ¡Daleee, pensá!"
         ),
 
         new DialogueEntry(
@@ -47,7 +47,7 @@ public static class DialogueDatabase
             "prestigio_bajo_06",
             DialogueGroup.PrestigioBajo,
             DialogueSpeaker.ProtagonistThought,
-            "Tranquilo… tranquilo… aunque no sé cuánto más aguanto."
+            "Tranquilo… tranquilo… aunque no sé cuánto más aguanto"
         ),
 
         // ============================================================
@@ -57,28 +57,28 @@ public static class DialogueDatabase
             "prestigio_medio_01",
             DialogueGroup.PrestigioMedio,
             DialogueSpeaker.ProtagonistThought,
-            "Bueno… voy zafando, pero no puedo relajarme."
+            "Bueno… voy zafando, pero no puedo relajarme"
         ),
 
         new DialogueEntry(
             "prestigio_medio_02",
             DialogueGroup.PrestigioMedio,
             DialogueSpeaker.ProtagonistThought,
-            "Estoy ahí… si me esfuerzo un poco más, salgo adelante."
+            "Estoy ahí… si me esfuerzo un poco más, salgo adelante"
         ),
 
         new DialogueEntry(
             "prestigio_medio_03",
             DialogueGroup.PrestigioMedio,
             DialogueSpeaker.ProtagonistThought,
-            "No voy mal, pero podría ir mucho mejor."
+            "No voy mal, pero podría ir mucho mejor"
         ),
 
         new DialogueEntry(
             "prestigio_medio_04",
             DialogueGroup.PrestigioMedio,
             DialogueSpeaker.ProtagonistThought,
-            "Una buena venta y subo un poco el ánimo."
+            "Una buena venta y subo un poco el ánimo"
         ),
 
         // ============================================================
@@ -88,14 +88,14 @@ public static class DialogueDatabase
             "prestigio_alto_01",
             DialogueGroup.PrestigioAlto,
             DialogueSpeaker.ProtagonistThought,
-            "¡Vamos! Estoy empezando a levantar cabeza."
+            "¡Vamos! Estoy empezando a levantar cabeza"
         ),
 
         new DialogueEntry(
             "prestigio_alto_02",
             DialogueGroup.PrestigioAlto,
             DialogueSpeaker.ProtagonistThought,
-            "¡Así sí! Este ritmo me gusta."
+            "¡Así sí! Esta es la que vaaa"
         ),
 
         new DialogueEntry(
@@ -127,7 +127,7 @@ public static class DialogueDatabase
             "jefe_presion_02",
             DialogueGroup.JefePresion,
             DialogueSpeaker.Boss,
-            "¡Movete! Necesito resultados YA.",
+            "¡Movete! Necesito resultados YA",
             10f
         ),
 
@@ -143,7 +143,7 @@ public static class DialogueDatabase
             "jefe_presion_04",
             DialogueGroup.JefePresion,
             DialogueSpeaker.Boss,
-            "Otra casa vacía… no sé para qué te pago.",
+            "Otra casa vacía… no sé para qué te pago",
             10f
         ),
 
@@ -159,7 +159,7 @@ public static class DialogueDatabase
             "jefe_presion_06",
             DialogueGroup.JefePresion,
             DialogueSpeaker.Boss,
-            "Si seguís así… hablamos a fin de mes...",
+            "Si seguís así… hablamos a fin de mes",
             10f
         ),
 
@@ -170,35 +170,35 @@ public static class DialogueDatabase
             "tutorial_01",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Arrastrá un cliente a una propiedad para intentar un match. Observas sus necesidades y presupuesto."
+            "Arrastrá un cliente a una propiedad para intentar un match. Observa sus necesidades y presupuesto"
         ),
 
         new DialogueEntry(
             "tutorial_02",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Si un cliente espera demasiado, perderás prestigio."
+            "Si un cliente espera demasiado, perderás prestigio"
         ),
 
         new DialogueEntry(
             "tutorial_03",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Las casas ocupadas se reactivan después de un tiempo."
+            "Las casas ocupadas se reactivan después de un tiempo"
         ),
 
         new DialogueEntry(
             "tutorial_04",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Invierte dinero para evitar que las barras lleguen a cero."
+            "Invierte dinero para evitar que las barras lleguen a cero"
         ),
 
          new DialogueEntry(
             "tutorial_05",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Podes desaparecer los mensajes haciendo click en ellos."
+            "Podes desaparecer los mensajes haciendo click en ellos"
         ),
 
         // ============================================================
@@ -208,21 +208,21 @@ public static class DialogueDatabase
             "cliente_perdido_01",
             DialogueGroup.ClientePerdido,
             DialogueSpeaker.ProtagonistThought,
-            "Ay… perdí un cliente. Eso me va a costar."
+            "Ay… perdí un cliente. Eso me va a costar"
         ),
 
         new DialogueEntry(
             "cliente_perdido_02",
             DialogueGroup.ClientePerdido,
             DialogueSpeaker.ProtagonistThought,
-            "No lo pude atender a tiempo… qué bajón."
+            "No lo pude atender a tiempo… qué bajón"
         ),
 
         new DialogueEntry(
             "cliente_perdido_03",
             DialogueGroup.ClientePerdido,
             DialogueSpeaker.ProtagonistThought,
-            "Otro que se me va… tengo que organizarme mejor."
+            "Otro que se me va… tengo que organizarme mejor"
         ),
 
         // ============================================================
@@ -232,21 +232,21 @@ public static class DialogueDatabase
             "cliente_asignado_01",
             DialogueGroup.ClienteAsignado,
             DialogueSpeaker.ProtagonistThought,
-            "¡Vamos! Una venta más asegurada."
+            "¡Vamos! Una venta más asegurada!"
         ),
 
         new DialogueEntry(
             "cliente_asignado_02",
             DialogueGroup.ClienteAsignado,
             DialogueSpeaker.ProtagonistThought,
-            "Listo, este cliente quedó satisfecho! Buen trabajo."
+            "Listo, este cliente quedó satisfecho! Buen trabajo!"
         ),
 
         new DialogueEntry(
             "cliente_asignado_03",
             DialogueGroup.ClienteAsignado,
             DialogueSpeaker.ProtagonistThought,
-            "VAMOOOO… esto me puede salvar el día."
+            "VAMOOOO… esto me puede salvar el día"
         ),
 
         // ============================================================
@@ -256,21 +256,21 @@ public static class DialogueDatabase
             "revive_casa_01",
             DialogueGroup.RespawnVivienda,
             DialogueSpeaker.Info,
-            "Una propiedad volvió a estar disponible."
+            "Una propiedad volvió a estar disponible"
         ),
 
         new DialogueEntry(
             "revive_casa_02",
             DialogueGroup.RespawnVivienda,
             DialogueSpeaker.Info,
-            "Casa lista para recibir nuevos clientes."
+            "Casa lista para recibir nuevos clientes"
         ),
 
         new DialogueEntry(
             "revive_casa_03",
             DialogueGroup.RespawnVivienda,
             DialogueSpeaker.Info,
-            "Otra oportunidad para cerrar un trato."
+            "Otra oportunidad para cerrar un trato"
         ),
     };
 }

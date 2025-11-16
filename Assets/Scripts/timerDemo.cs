@@ -57,6 +57,7 @@ public class timerDemo : MonoBehaviour
         if (applyPenalty)
         {
             StatsManager.Instance.RemovePercent(StatType.Prestige, 0.05f);
+            DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.ClientePerdido);
         }
 
         Destroy(gameObject);

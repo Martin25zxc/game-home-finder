@@ -191,7 +191,7 @@ public static class DialogueDatabase
             "tutorial_04",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Invierte dinero para evitar que las barras lleguen a cero"
+            "Podes invertir $3.000 para evitar que las barras lleguen a cero"
         ),
 
          new DialogueEntry(

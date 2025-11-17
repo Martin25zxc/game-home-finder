@@ -11,7 +11,7 @@ public class ClientCreator : MonoBehaviour
     SetPanelClient setPanelClient;
     [SerializeField] GameObject clientCardPrefab;
     [SerializeField] Transform panelClients;
-    float prestige = 100f;
+    float prestige = 500f;
     float period;
     float timeAcumulated = 0;
     void Start()

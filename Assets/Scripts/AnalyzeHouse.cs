@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AnalyseHouse : MonoBehaviour
 {
-    [SerializeField] ClientData clientData;
+    public ClientData clientData;
     float matchValue;
 
     public void SetClientData(ClientData value) { clientData = value; }

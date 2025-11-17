@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    [SerializeField] GameObject prefabMatchCard;
     private RectTransform rectTransform;
     private Canvas canvas;
     private Collider2D lastHouse;
@@ -11,6 +13,8 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     GameObject spriteBody;
     Camera mainCamera;
     GameObject parent;
+    ConfirmationPanelManager confirmationPanelManager;
+    RaycastHit2D hit;
     void Awake()
     {
 
@@ -21,6 +25,8 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         card = transform.Find("card").gameObject;
         spriteBody = transform.Find("SpriteBody").gameObject;
         mainCamera = Camera.main;
+        confirmationPanelManager = transform.GetComponent<ConfirmationPanelManager>();
+        
     }
 
     void Update()
@@ -47,29 +53,47 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
         Vector2 worldPoint = Camera.main.ScreenToWorldPoint(screenPosition);
 
-        RaycastHit2D hit = Physics2D.Raycast(worldPoint, Vector2.zero);
+        hit = Physics2D.Raycast(worldPoint, Vector2.zero);
 
         if (hit.collider != null && hit.collider.CompareTag("House"))
         {
             Debug.Log("La tarjeta fue soltada sobre el una casa: " + hit.collider.gameObject.name);
-            HandleObjectHit(hit.collider.gameObject);
+            confirmationPanelManager.ShowPanel(hit.collider.gameObject);
         }
         else
         {
             Debug.Log("Soltada fuera de las casas.");
-            transform.SetParent(parent.transform);
-            card.SetActive(true);
+            houseRejected();
         }
+    }
+
+    public void houseAccepted()
+    {
+        HandleObjectHit(hit.collider.gameObject);
+        confirmationPanelManager.HidePanel();
+        
+    }
+    public void houseRejected()
+    {
+        transform.SetParent(parent.transform);
+        card.SetActive(true);
+        confirmationPanelManager.HidePanel();
+        hit = default;
     }
     private void HandleObjectHit(GameObject targetObject)
     {
         float matchResult = 0f;
         AnalyseHouse analyseHouse = GetComponent<AnalyseHouse>();
+        Dictionary<string, float> matchValues;
         if (analyseHouse != null)
         {
             matchResult = analyseHouse.onClientMoved(targetObject.GetComponent<Collider2D>());
+            matchValues = AnalizerMatch.GetValuesMatch(analyseHouse.clientData, targetObject.GetComponent<HouseManager>().houseData);
+            GameObject matchCard = Instantiate(prefabMatchCard, canvas.transform);
+            matchCard.transform.position = transform.position;
+            CardFeedbakManager cardFeedbakManager = matchCard.GetComponent<CardFeedbakManager>();
+            cardFeedbakManager.SetMatchValues(matchValues);
         }
-
         if (matchResult > 0f)
         {
             HouseManager houseManager = targetObject.GetComponent<HouseManager>();

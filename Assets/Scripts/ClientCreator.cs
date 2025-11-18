@@ -45,8 +45,8 @@ public class ClientCreator : MonoBehaviour
 
     void Update()
     {
-        var prestige = StatsManager.Instance.GetPercent01(StatType.Prestige) * 100f;
-        period = 800f / Mathf.Max(prestige, 0.01f);
+        var prestige = StatsManager.Instance.GetPercent01(StatType.Prestige);
+        period = 15 - prestige * 10; // Reduce el periodo a medida que aumenta el prestigio(periodo maximo 15s, minimo 5s)
         timeAcumulated += Time.deltaTime;
 
         if (timeAcumulated >= period)

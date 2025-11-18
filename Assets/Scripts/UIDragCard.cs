@@ -102,6 +102,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
             EconomyManager.Instance.Add(houseData.price * 0.1f);
             StatsManager.Instance.ApplySaleOutcome(0.08f, 0.07f, 0.05f);
+            DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.ClienteAsignado);
 
             var timer = GetComponent<timerDemo>();
             if (timer != null)

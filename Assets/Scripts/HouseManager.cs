@@ -111,7 +111,7 @@ public class HouseManager : MonoBehaviour
     private void AssignEasyHouseData()
     {
         var clone = ScriptableObject.CreateInstance<HouseData>();
-        float rand = Random.Range(0.7f, 1.1f);
+        float rand = Random.Range(0.7f, 1.2f);
         clone.price = Mathf.RoundToInt(houseData.price * rand);
         int roomsModifier = Random.Range(0, 3);
 
@@ -121,5 +121,7 @@ public class HouseManager : MonoBehaviour
         clone.allowsPets = houseData.allowsPets;
         clone.distanceToTransportation = Mathf.Min(houseData.distanceToTransportation, 8);
         houseData = clone;
+
+        DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.RespawnVivienda);
     }
 }

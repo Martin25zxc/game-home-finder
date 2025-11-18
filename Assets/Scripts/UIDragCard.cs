@@ -26,7 +26,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         spriteBody = transform.Find("SpriteBody").gameObject;
         mainCamera = Camera.main;
         confirmationPanelManager = transform.GetComponent<ConfirmationPanelManager>();
-        
+
     }
 
     void Update()
@@ -71,7 +71,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     {
         HandleObjectHit(hit.collider.gameObject);
         confirmationPanelManager.HidePanel();
-        
+
     }
     public void houseRejected()
     {
@@ -94,6 +94,9 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             CardFeedbakManager cardFeedbakManager = matchCard.GetComponent<CardFeedbakManager>();
             cardFeedbakManager.SetMatchValues(matchValues);
         }
+
+
+        var clientTimer = GetComponent<timerDemo>();
         if (matchResult > 0f)
         {
             HouseManager houseManager = targetObject.GetComponent<HouseManager>();
@@ -101,17 +104,39 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             var houseData = houseManager.houseData;
 
             EconomyManager.Instance.Add(houseData.price * 0.1f);
-            StatsManager.Instance.ApplySaleOutcome(0.08f, 0.07f, 0.05f);
+
+            var prestigeGain = 0.08f * matchResult;
+            var bossApprovalGain = 0.07f * matchResult;
+            var financeGain = 0.05f * matchResult;
+
+            StatsManager.Instance.ApplySaleOutcome(prestigeGain, bossApprovalGain, financeGain);
             DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.ClienteAsignado);
 
-            var timer = GetComponent<timerDemo>();
-            if (timer != null)
+            var gameCountdownTimer = FindFirstObjectByType<GameCountdownTimer>();
+
+            if (gameCountdownTimer != null)
             {
-                timer.CompleteAssignmentAndDispose();
+                float before = gameCountdownTimer.GetRemainingTime();
+                gameCountdownTimer.AddTime(10f);
+                float after = gameCountdownTimer.GetRemainingTime();
+
+                if (TimeDisplay.Instance != null)
+                    TimeDisplay.Instance.AnimateAddTime(before, after);
+            }
+
+            if (clientTimer != null)
+            {
+                clientTimer.CompleteAssignmentAndDispose();
             }
 
             if (spriteBody != null) spriteBody.SetActive(false);
             Destroy(gameObject);
+        }
+        else
+        {
+            clientTimer.timeLeft -= 10f;
+            transform.SetParent(parent.transform);
+            card.SetActive(true);
         }
     }
 }

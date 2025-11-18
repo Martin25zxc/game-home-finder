@@ -5,7 +5,8 @@ using System.Collections;
 public class timerDemo : MonoBehaviour
 {
     Slider slider;
-    [SerializeField] float timeLeft = 60f;
+    [SerializeField]
+    public float timeLeft = 60f;
     [SerializeField] float deathDuration = 2f;
 
     bool completed;

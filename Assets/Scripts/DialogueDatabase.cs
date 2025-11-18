@@ -177,7 +177,7 @@ public static class DialogueDatabase
             "tutorial_02",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Si un cliente espera demasiado, perderás prestigio"
+            "Si un cliente espera demasiado, perderás prestigio. Si lo asignas incorrectamente, su \"paciencia\" disminuirá"
         ),
 
         new DialogueEntry(

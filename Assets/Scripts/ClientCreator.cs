@@ -11,9 +11,8 @@ public class ClientCreator : MonoBehaviour
     SetPanelClient setPanelClient;
     [SerializeField] GameObject clientCardPrefab;
     [SerializeField] Transform panelClients;
-    float prestige = 500f;
     float period;
-    float timeAcumulated = 0;
+    float timeAcumulated = 33333f;
     void Start()
     {
         dataJson = Resources.Load<TextAsset>("dataClients").text;
@@ -46,7 +45,8 @@ public class ClientCreator : MonoBehaviour
 
     void Update()
     {
-        period = 1000f / prestige;
+        var prestige = StatsManager.Instance.GetPercent01(StatType.Prestige) * 100f;
+        period = 800f / Mathf.Max(prestige, 0.01f);
         timeAcumulated += Time.deltaTime;
 
         if (timeAcumulated >= period)

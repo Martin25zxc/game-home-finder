@@ -10,7 +10,7 @@ public class CardFeedbakManager : MonoBehaviour
     [SerializeField] Sprite resulItem_greenCheck;
     [SerializeField] Sprite resulItem_redCross;
     [SerializeField] Sprite resulItem_yellowCheck;
-    [SerializeField]GameObject parentTransform;
+    [SerializeField] GameObject parentTransform;
     Image im;
 
     void Start()
@@ -20,7 +20,7 @@ public class CardFeedbakManager : MonoBehaviour
 
     void Update()
     {
-        
+
     }
     public void SetMatchValues(Dictionary<string, float> values)
     {
@@ -55,7 +55,7 @@ public class CardFeedbakManager : MonoBehaviour
     }
     private IEnumerator DestroyAfterTime()
     {
-        yield return new WaitForSeconds(5);
+        yield return new WaitForSeconds(3f);
         Destroy(gameObject);
     }
 }

@@ -91,7 +91,8 @@ public static class AnalizerMatch
     {
         if (client.distanceToTransportation != null)
         {
-            return house.distanceToTransportation <= client.distanceToTransportation ? 1 : 0;
+            //Descomentar al pasar a bool
+            //return house.distanceToTransportation <= client.distanceToTransportation ? 1 : 0;
         }
         return 1;
     }

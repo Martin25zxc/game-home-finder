@@ -17,8 +17,5 @@ MonoBehaviour:
   hasGarage: 0
   hasGarden: 0
   allowsPets: 0
-  distanceToTransportation: 300
-  nearbyLocations:
-  - hospital
-  - school
-  specialFeatures: []
+  closeToTransport: 0
+  closeToSchool: 0

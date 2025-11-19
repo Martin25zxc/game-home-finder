@@ -4,27 +4,32 @@ using System.Collections;
 
 public class timerDemo : MonoBehaviour
 {
-    Slider slider;
-    [SerializeField] float timeLeft = 60f;
+    [SerializeField] Slider slider1;
+    [SerializeField] Slider slider2;
+    [SerializeField]
+    float timeLeft = 120f;
     [SerializeField] float deathDuration = 2f;
+    int timeAnterior;
 
     bool completed;
     bool destroying;
 
     void Start()
     {
-        slider = GetComponentInChildren<Slider>();
-        if (slider != null) slider.maxValue = timeLeft;
+        if (slider1 != null) slider1.maxValue = timeLeft;
     }
-    // Update is called once per frame
     void Update()
     {
         if (completed || destroying)
             return;
 
         timeLeft -= Time.deltaTime;
-        if (slider != null)
-            slider.value = timeLeft;
+        if(timeAnterior != (int)timeLeft)
+        {
+            StartCoroutine(TimeDiscountAnimatedRoutine(timeAnterior-(int)timeLeft));
+            timeAnterior = (int)timeLeft;
+        }
+
 
         if (timeLeft <= 0f)
         {
@@ -37,6 +42,10 @@ public class timerDemo : MonoBehaviour
         if (completed || destroying) return;
         completed = true;
         StartCoroutine(DestroyRoutine(false));
+    }
+    public void PenalyForMatchError()
+    {
+        StartCoroutine(TimeDiscountAnimatedRoutine(10));
     }
 
     private IEnumerator DestroyRoutine(bool applyPenalty)
@@ -61,5 +70,14 @@ public class timerDemo : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+    private IEnumerator TimeDiscountAnimatedRoutine(float tiempo)
+    {
+        slider1.value = timeLeft;
+        slider2.value = Mathf.Lerp(timeLeft + tiempo, timeLeft, 0.1f);
+        float scale = 1 + (tiempo / 100f);
+        slider1.transform.localScale = new Vector3(scale, scale, 1f);
+        yield return new WaitForSeconds(.5f);
+        slider1.transform.localScale = Vector3.one;
     }
 }

@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    [SerializeField] GameObject prefabMatchCard;
     private RectTransform rectTransform;
     private Canvas canvas;
     private Collider2D lastHouse;
@@ -11,6 +13,8 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     GameObject spriteBody;
     Camera mainCamera;
     GameObject parent;
+    ConfirmationPanelManager confirmationPanelManager;
+    RaycastHit2D hit;
     void Awake()
     {
 
@@ -21,6 +25,8 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         card = transform.Find("card").gameObject;
         spriteBody = transform.Find("SpriteBody").gameObject;
         mainCamera = Camera.main;
+        confirmationPanelManager = transform.GetComponent<ConfirmationPanelManager>();
+
     }
 
     void Update()
@@ -47,29 +53,50 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
         Vector2 worldPoint = Camera.main.ScreenToWorldPoint(screenPosition);
 
-        RaycastHit2D hit = Physics2D.Raycast(worldPoint, Vector2.zero);
+        hit = Physics2D.Raycast(worldPoint, Vector2.zero);
 
         if (hit.collider != null && hit.collider.CompareTag("House"))
         {
             Debug.Log("La tarjeta fue soltada sobre el una casa: " + hit.collider.gameObject.name);
-            HandleObjectHit(hit.collider.gameObject);
+            confirmationPanelManager.ShowPanel(hit.collider.gameObject);
         }
         else
         {
             Debug.Log("Soltada fuera de las casas.");
-            transform.SetParent(parent.transform);
-            card.SetActive(true);
+            houseRejected();
         }
+    }
+
+    public void houseAccepted()
+    {
+        HandleObjectHit(hit.collider.gameObject);
+        confirmationPanelManager.HidePanel();
+
+    }
+    public void houseRejected()
+    {
+        transform.SetParent(parent.transform);
+        card.SetActive(true);
+        confirmationPanelManager.HidePanel();
+        hit = default;
     }
     private void HandleObjectHit(GameObject targetObject)
     {
         float matchResult = 0f;
         AnalyseHouse analyseHouse = GetComponent<AnalyseHouse>();
+        Dictionary<string, float> matchValues;
         if (analyseHouse != null)
         {
             matchResult = analyseHouse.onClientMoved(targetObject.GetComponent<Collider2D>());
+            matchValues = AnalizerMatch.GetValuesMatch(analyseHouse.clientData, targetObject.GetComponent<HouseManager>().houseData);
+            GameObject matchCard = Instantiate(prefabMatchCard, canvas.transform);
+            matchCard.transform.position = transform.position;
+            CardFeedbakManager cardFeedbakManager = matchCard.GetComponent<CardFeedbakManager>();
+            cardFeedbakManager.SetMatchValues(matchValues);
         }
 
+
+        var clientTimer = GetComponent<timerDemo>();
         if (matchResult > 0f)
         {
             HouseManager houseManager = targetObject.GetComponent<HouseManager>();
@@ -77,17 +104,39 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             var houseData = houseManager.houseData;
 
             EconomyManager.Instance.Add(houseData.price * 0.1f);
-            StatsManager.Instance.ApplySaleOutcome(0.08f, 0.07f, 0.05f);
+
+            var prestigeGain = 0.08f * matchResult;
+            var bossApprovalGain = 0.07f * matchResult;
+            var financeGain = 0.05f * matchResult;
+
+            StatsManager.Instance.ApplySaleOutcome(prestigeGain, bossApprovalGain, financeGain);
             DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.ClienteAsignado);
 
-            var timer = GetComponent<timerDemo>();
-            if (timer != null)
+            var gameCountdownTimer = FindFirstObjectByType<GameCountdownTimer>();
+
+            if (gameCountdownTimer != null)
             {
-                timer.CompleteAssignmentAndDispose();
+                float before = gameCountdownTimer.GetRemainingTime();
+                gameCountdownTimer.AddTime(10f);
+                float after = gameCountdownTimer.GetRemainingTime();
+
+                if (TimeDisplay.Instance != null)
+                    TimeDisplay.Instance.AnimateAddTime(before, after);
+            }
+
+            if (clientTimer != null)
+            {
+                clientTimer.CompleteAssignmentAndDispose();
             }
 
             if (spriteBody != null) spriteBody.SetActive(false);
             Destroy(gameObject);
+        }
+        else
+        {
+            clientTimer.PenalyForMatchError();
+            transform.SetParent(parent.transform);
+            card.SetActive(true);
         }
     }
 }

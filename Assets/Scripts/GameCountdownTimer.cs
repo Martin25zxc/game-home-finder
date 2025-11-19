@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Collections;
 
 public class GameCountdownTimer : MonoBehaviour
 {
@@ -79,4 +80,33 @@ public class GameCountdownTimer : MonoBehaviour
     {
         running = false;
     }
+    public void AddTime(float seconds)
+    {
+        if (finished) return;
+        remaining += seconds;
+        if (remaining > totalSeconds)
+            remaining = totalSeconds;
+        UpdateText();
+
+        StartCoroutine(FlashColor(Color.green, 0.25f));
+    }
+
+    private IEnumerator FlashColor(Color tint, float duration)
+    {
+        if (amountText == null) yield break;
+
+        Color original = amountText.color;
+        float t = 0f;
+
+        while (t < 1f)
+        {
+            t += Time.unscaledDeltaTime / duration;
+            amountText.color = Color.Lerp(tint, original, t);
+            yield return null;
+        }
+
+        amountText.color = original;
+    }
+
+    public float GetRemainingTime() => remaining;
 }

@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 public static class AnalizerMatch
 {
@@ -10,16 +12,32 @@ public static class AnalizerMatch
     static float coefficientForPets = 0.1f;
     // Reduce el valor del match si la casa tiene jardín y el cliente no lo quiere
     static float coefficientForGarden = 0.1f;
+    // public static Dictionary<string, float> matchValues;
 
     // Devuelve un valor entre 0 y 1 que indica que tan bien se ajusta la casa a las preferencias del cliente, si es 0 no cumple alguna preferencia obligatoria
     public static float GetValueMatch(ClientData client, HouseData house)
     {
-        return IsWithinBudget(client, house) *
-                HasEnoughRooms(client, house) *
-                CheckGarage(client, house) *
-                CheckPets(client, house) *
-                CheckGarden(client, house) *
-                CheckDistanceTransportation(client, house);
+        float[] valuesMatch = GetValuesMatch(client, house).Values.ToArray();
+        float totalMatch = 1f;
+        foreach (float value in valuesMatch)
+        {
+            totalMatch *= value;
+        }
+        return totalMatch;
+    }
+
+    public static Dictionary<string, float> GetValuesMatch(ClientData client, HouseData house)
+    {
+        Dictionary<string, float> matchValues = new Dictionary<string, float>();
+
+        matchValues["budget"] = IsWithinBudget(client, house);
+        matchValues["rooms"] = HasEnoughRooms(client, house);
+        matchValues["pets"] = CheckPets(client, house);
+        matchValues["garage"] = CheckGarage(client, house);
+        matchValues["garden"] = CheckGarden(client, house);
+        matchValues["bus"] = CheckDistanceTransportation(client, house);
+
+        return matchValues;
     }
 
     // Verifica si la casa esta dentro del presupuesto del cliente

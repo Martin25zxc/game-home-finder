@@ -12,6 +12,10 @@ public class HouseManager : MonoBehaviour
     public bool IsOccupied => isOccupied;
     [SerializeField] GameObject vacancyIcon;
     [SerializeField] Canvas houseCanvas;
+    [Header("Materials")]
+    [SerializeField] Material activeMaterial;
+    private Material inactiveMaterial;
+
 
     [Tooltip("Grid elements to display house data")]
     [SerializeField] TextMeshProUGUI priceDisplay;
@@ -19,7 +23,9 @@ public class HouseManager : MonoBehaviour
     [SerializeField] Image garageIcon;
     [SerializeField] Image petIcon;
     [SerializeField] Image gardenIcon;
-    [SerializeField] Image specialIcon;
+    [SerializeField] Image schoolIcon;
+    [SerializeField] Image transportIcon;
+    
 
     [Header("Respawn")]
     [SerializeField] private float respawnTime = 12f;
@@ -39,6 +45,8 @@ public class HouseManager : MonoBehaviour
         isOccupied = false;
         if (vacancyIcon != null) vacancyIcon.SetActive(true);
         if (houseCanvas != null) houseCanvas.enabled = false;
+        //Guarda el material original
+        inactiveMaterial = sr.sharedMaterial;
     }
 
     void OnMouseEnter()
@@ -55,29 +63,35 @@ public class HouseManager : MonoBehaviour
     {
         isOccupied = true;
         if (vacancyIcon != null) vacancyIcon.SetActive(false);
-
+        /*
         // Desactivar interaccion visual
         if (col != null) col.enabled = false;
         if (sr != null) sr.color = new Color(1, 1, 1, 0.35f);
+        */
+        sr.material = inactiveMaterial;
 
         if (houseCanvas != null) houseCanvas.enabled = false;
 
-        StartCoroutine(ReviveRoutine());
+        //StartCoroutine(ReviveRoutine());
     }
 
     public void VacateHouse()
     {
         isOccupied = false;
         if (vacancyIcon != null) vacancyIcon.SetActive(true);
-        if (col != null) col.enabled = true;
-        if (sr != null) sr.color = Color.white;
+        //if (col != null) col.enabled = true;
+
+        //if (sr != null) sr.color = Color.white;
+
+        // Aplica el material de casa vacia
+        sr.material = activeMaterial;
     }
 
     private IEnumerator ReviveRoutine()
     {
         yield return new WaitForSeconds(respawnTime);
 
-        AssignEasyHouseData();
+        //AssignEasyHouseData();
         VacateHouse();
         SetDataDisplay();
     }
@@ -90,11 +104,14 @@ public class HouseManager : MonoBehaviour
         if (garageIcon != null) garageIcon.color = GetStatusColor(houseData.hasGarage);
         if (gardenIcon != null) gardenIcon.color = GetStatusColor(houseData.hasGarden);
         if (petIcon != null) petIcon.color = GetStatusColor(houseData.allowsPets);
+        if (schoolIcon != null) schoolIcon.color = GetStatusColor(houseData.closeToSchool);
+        if (transportIcon != null) transportIcon.color = GetStatusColor(houseData.closeToTransport);
+
     }
 
     public void ShowInfo()
     {
-        if (houseCanvas != null) houseCanvas.enabled = !houseCanvas.enabled;
+        if (houseCanvas != null && !isOccupied) houseCanvas.enabled = !houseCanvas.enabled;
     }
 
     private Color GetStatusColor(bool status)
@@ -107,7 +124,7 @@ public class HouseManager : MonoBehaviour
         //Aqui se pueden agregar reacciones visuales segun el score obtenido
         Debug.Log("House " + gameObject.name + " received a score of: " + score);
     }
-
+/*
     private void AssignEasyHouseData()
     {
         var clone = ScriptableObject.CreateInstance<HouseData>();
@@ -123,5 +140,5 @@ public class HouseManager : MonoBehaviour
         houseData = clone;
 
         DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.RespawnVivienda);
-    }
+    }*/
 }

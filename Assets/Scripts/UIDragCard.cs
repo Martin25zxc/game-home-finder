@@ -134,7 +134,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         }
         else
         {
-            clientTimer.timeLeft -= 10f;
+            clientTimer.PenalyForMatchError();
             transform.SetParent(parent.transform);
             card.SetActive(true);
         }

@@ -34,21 +34,17 @@ public class CardFeedbakManager : MonoBehaviour
         {
             if (hijo.name == "client") continue;
             im = hijo.Find("resultItem").GetComponent<Image>();
-            Debug.Log("Setting icon for " + hijo.name);
             float value = matchValues[hijo.name];
             if (value == 1f)
             {
-                // sp.sprite = resulItem_greenCheck;
                 im.sprite = resulItem_greenCheck;
             }
             else if (value == 0f)
             {
-                // sp.sprite = resulItem_redCross;
                 im.sprite = resulItem_redCross;
             }
             else
             {
-                // sp.sprite = resulItem_yellowCheck;
                 im.sprite = resulItem_yellowCheck;
             }
         }

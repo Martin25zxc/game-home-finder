@@ -184,7 +184,7 @@ public static class DialogueDatabase
             "tutorial_03",
             DialogueGroup.Tutorial,
             DialogueSpeaker.Info,
-            "Las casas ocupadas se reactivan después de un tiempo"
+            "Lograr vender una casa te da %10 de comisión. Las casas ocupadas se reactivan después de un tiempo"
         ),
 
         new DialogueEntry(

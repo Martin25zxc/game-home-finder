@@ -6,7 +6,7 @@ public class CursorInteractable : MonoBehaviour, IPointerEnterHandler, IPointerE
 {
     public void OnPointerEnter(PointerEventData eventData)
     {
-        CursorManager.Instance.SetCardHover();
+        CursorManager.Instance.SetUI();
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -16,11 +16,11 @@ public class CursorInteractable : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        CursorManager.Instance.SetCardGrab();
+        CursorManager.Instance.SetUIClick();
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        CursorManager.Instance.SetDefault();
+        CursorManager.Instance.SetUI();
     }
 }

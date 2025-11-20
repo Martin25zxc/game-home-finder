@@ -12,6 +12,8 @@ public class CursorManager : MonoBehaviour
     public Texture2D cursorCardHover;
     public Texture2D cursorCardGrab;
 
+    public Texture2D cursorUIClick;
+
     [Header("Configuración general")]
     public Vector2 hotspot = Vector2.zero;
     public CursorMode cursorMode = CursorMode.Auto;
@@ -93,7 +95,11 @@ public class CursorManager : MonoBehaviour
         isDragging = false;
         SetCardHover();
     }
-
+    // Al hacer click en UI
+    public void SetUIClick()
+    {
+        Cursor.SetCursor(cursorUIClick, hotspot, cursorMode);
+    }
     public void HideCursor(bool state)
     {
         Cursor.visible = !state;

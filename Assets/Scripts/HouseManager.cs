@@ -6,6 +6,9 @@ using System.Collections;
 public class HouseManager : MonoBehaviour
 {
     private bool isOccupied;
+    [Header("Casa inicial")]
+    [SerializeField] public bool startingHouse = false;
+
     [SerializeField] public HouseData houseData;
 
 
@@ -25,7 +28,7 @@ public class HouseManager : MonoBehaviour
     [SerializeField] Image gardenIcon;
     [SerializeField] Image schoolIcon;
     [SerializeField] Image transportIcon;
-    
+
 
     [Header("Respawn")]
     [SerializeField] private float respawnTime = 12f;
@@ -42,11 +45,17 @@ public class HouseManager : MonoBehaviour
     void Start()
     {
         if (houseData != null) SetDataDisplay();
-        isOccupied = false;
-        if (vacancyIcon != null) vacancyIcon.SetActive(true);
-        if (houseCanvas != null) houseCanvas.enabled = false;
         //Guarda el material original
         inactiveMaterial = sr.sharedMaterial;
+
+        if (startingHouse)
+        {
+            VacateHouse();
+        }
+        else
+        {
+            OccupyHouse();
+        }
     }
 
     void OnMouseEnter()
@@ -79,9 +88,8 @@ public class HouseManager : MonoBehaviour
     {
         isOccupied = false;
         if (vacancyIcon != null) vacancyIcon.SetActive(true);
-        //if (col != null) col.enabled = true;
+         if (houseCanvas != null) houseCanvas.enabled = false;
 
-        //if (sr != null) sr.color = Color.white;
 
         // Aplica el material de casa vacia
         sr.material = activeMaterial;
@@ -124,21 +132,21 @@ public class HouseManager : MonoBehaviour
         //Aqui se pueden agregar reacciones visuales segun el score obtenido
         Debug.Log("House " + gameObject.name + " received a score of: " + score);
     }
-/*
-    private void AssignEasyHouseData()
-    {
-        var clone = ScriptableObject.CreateInstance<HouseData>();
-        float rand = Random.Range(0.7f, 1.2f);
-        clone.price = Mathf.RoundToInt(houseData.price * rand);
-        int roomsModifier = Random.Range(0, 3);
+    /*
+        private void AssignEasyHouseData()
+        {
+            var clone = ScriptableObject.CreateInstance<HouseData>();
+            float rand = Random.Range(0.7f, 1.2f);
+            clone.price = Mathf.RoundToInt(houseData.price * rand);
+            int roomsModifier = Random.Range(0, 3);
 
-        clone.rooms = Mathf.Max(1, houseData.rooms + (roomsModifier == 0 ? -1 : (roomsModifier == 1 ? 1 : 0)));
-        clone.hasGarage = houseData.hasGarage;
-        clone.hasGarden = houseData.hasGarden;
-        clone.allowsPets = houseData.allowsPets;
-        clone.distanceToTransportation = Mathf.Min(houseData.distanceToTransportation, 8);
-        houseData = clone;
+            clone.rooms = Mathf.Max(1, houseData.rooms + (roomsModifier == 0 ? -1 : (roomsModifier == 1 ? 1 : 0)));
+            clone.hasGarage = houseData.hasGarage;
+            clone.hasGarden = houseData.hasGarden;
+            clone.allowsPets = houseData.allowsPets;
+            clone.distanceToTransportation = Mathf.Min(houseData.distanceToTransportation, 8);
+            houseData = clone;
 
-        DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.RespawnVivienda);
-    }*/
+            DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.RespawnVivienda);
+        }*/
 }

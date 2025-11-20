@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6823f1f08b8c7bb41b3044939e5da76a, type: 3}
   m_Name: House5
   m_EditorClassIdentifier: 
-  rooms: 1
-  price: 45000
+  rooms: 5
+  price: 60000
   hasGarage: 1
   hasGarden: 1
   allowsPets: 1
-  distanceToTransportation: 0
-  nearbyLocations: []
-  specialFeatures: []
+  closeToTransport: 1
+  closeToSchool: 1

@@ -786,6 +786,7 @@ GameObject:
   - component: {fileID: 5654625326677806550}
   - component: {fileID: 8906589293183751579}
   - component: {fileID: 4204355847412569640}
+  - component: {fileID: 2835434122982166449}
   m_Layer: 5
   m_Name: MatchCard
   m_TagString: Untagged
@@ -837,6 +838,18 @@ MonoBehaviour:
   resulItem_redCross: {fileID: 7858089826571188444, guid: aed3e8326eb759a45becdbdf689300e8, type: 3}
   resulItem_yellowCheck: {fileID: -1559640081241069923, guid: e47ce86e59b10eb4d8cad5f6864fa42e, type: 3}
   parentTransform: {fileID: 5280058495277886210}
+--- !u!114 &2835434122982166449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a4779a506e4194e9cffdb9eb092bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5280058495277886210
 GameObject:
   m_ObjectHideFlags: 0

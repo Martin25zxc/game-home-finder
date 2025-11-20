@@ -16,7 +16,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     ConfirmationPanelManager confirmationPanelManager;
     RaycastHit2D hit;
 
-    
+
     private FaceManager faceManager;
 
 
@@ -35,9 +35,9 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         faceManager = FindFirstObjectByType<FaceManager>();
         if (faceManager == null)
         {
-            Debug.Log("Face manager not found" );
+            Debug.Log("Face manager not found");
         }
-       
+
 
     }
 
@@ -129,7 +129,8 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             if (gameCountdownTimer != null)
             {
                 float before = gameCountdownTimer.GetRemainingTime();
-                gameCountdownTimer.AddTime(10f);
+                var extraTime = 8f + StatsManager.Instance.GetPercent01(StatType.FinancialHealth) * 7f;
+                gameCountdownTimer.AddTime(extraTime);
                 float after = gameCountdownTimer.GetRemainingTime();
 
                 if (TimeDisplay.Instance != null)

@@ -95,8 +95,8 @@ public static class AnalizerMatch
     // Jardín: nunca es obligatorio. Mismatch solo baja el match.
     private static float CheckGarden(ClientData client, HouseData house)
     {
-        // si el cliente quiere jardín y la casa no tiene → penaliza
-        // si el cliente NO quiere jardín y la casa sí tiene → también penaliza un poco
+        // si el cliente quiere jardin y la casa no tiene => penaliza
+        // si el cliente NO quiere jardin y la casa sí tiene => también penaliza un poco
         if (client.wantsGarden && !house.hasGarden)
             return 1f - coefficientForGarden;
 

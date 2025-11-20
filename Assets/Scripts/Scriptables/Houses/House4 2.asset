@@ -16,7 +16,6 @@ MonoBehaviour:
   price: 40500
   hasGarage: 0
   hasGarden: 1
-  allowsPets: 0
-  distanceToTransportation: 0
-  nearbyLocations: []
-  specialFeatures: []
+  allowsPets: 1
+  closeToTransport: 0
+  closeToSchool: 0

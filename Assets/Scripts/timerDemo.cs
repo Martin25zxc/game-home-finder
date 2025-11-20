@@ -18,18 +18,32 @@ public class timerDemo : MonoBehaviour
 
     void Start()
     {
-        if (slider1 != null) slider1.maxValue = timeLeft;
+        if (slider1 != null)
+        {
+            slider1.maxValue = timeLeft;
+            slider1.value = timeLeft;
+        }
+
+        if (slider2 != null)
+        {
+            slider2.maxValue = timeLeft;
+            slider2.value = timeLeft;
+        }
+
+        timeAnterior = Mathf.FloorToInt(timeLeft);
+
         faceManager = FindFirstObjectByType<FaceManager>();
     }
+
     void Update()
     {
         if (completed || destroying)
             return;
 
         timeLeft -= Time.deltaTime;
-        if(timeAnterior != (int)timeLeft)
+        if (timeAnterior != (int)timeLeft)
         {
-            StartCoroutine(TimeDiscountAnimatedRoutine(timeAnterior-(int)timeLeft));
+            StartCoroutine(TimeDiscountAnimatedRoutine(timeAnterior - (int)timeLeft));
             timeAnterior = (int)timeLeft;
         }
 

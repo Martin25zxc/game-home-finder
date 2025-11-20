@@ -7,8 +7,8 @@ public class ZoneManager : MonoBehaviour
     [SerializeField] private string zoneName;
     public string ZoneName => zoneName;
 
-    [SerializeField] float maxReactivationCooldown = 300f;
-    float reactivationCooldown;
+    private bool reactivateHouse = false;
+
     private int totalHousesInZone;
     private List<HouseManager> housesInZone;
 
@@ -21,22 +21,17 @@ public class ZoneManager : MonoBehaviour
         totalHousesInZone = getHousesInZone().Count;
         Debug.Log(getHousesInZone().Count + " houses found in zone: " + zoneName);
         housesInZone = getHousesInZone();
-        reactivationCooldown = maxReactivationCooldown;
+        
     }
 
     void Update()
     {
-        // Cada cierto tiempo, reactivar una casa ocupada
-        if (reactivationCooldown > 0f)
+        // Cada cierto tiempo, reactivar una casa ocupada determinado por el CityManager
+        
+        if (reactivateHouse)
         {
-            reactivationCooldown -= Time.deltaTime;
-            if (reactivationCooldown <= 0f)
-            {
-                FreeOccupiedHouse();
-                reactivationCooldown = maxReactivationCooldown;
-
-            }
-
+            FreeOccupiedHouse();
+            reactivateHouse = false;
         }
     }
     public List<HouseManager> getHousesInZone()
@@ -57,26 +52,30 @@ public class ZoneManager : MonoBehaviour
     // Reactiva una casa ocupada al azar
     void FreeOccupiedHouse()
     {
-        List<HouseManager> unoccupiedHouses = GetUnoccupiedHouses();
-        if (unoccupiedHouses.Count <= 0) return;
+        List<HouseManager> occupiedHouses = GetOccupiedHouses();
+        if (occupiedHouses.Count <= 0) return;
 
-        int randomIndex = UnityEngine.Random.Range(0, unoccupiedHouses.Count);
-        HouseManager houseToReactivate = unoccupiedHouses[randomIndex];
+        int randomIndex = UnityEngine.Random.Range(0, occupiedHouses.Count);
+        HouseManager houseToReactivate = occupiedHouses[randomIndex];
         houseToReactivate.VacateHouse();
 
     }
     // Obtiene la lista de casas no ocupadas en la zona
-    List<HouseManager> GetUnoccupiedHouses()
+    List<HouseManager> GetOccupiedHouses()
     {
-        List<HouseManager> unoccupiedHouses = new List<HouseManager>();
+        List<HouseManager> occupiedHouses = new List<HouseManager>();
         foreach (HouseManager house in housesInZone)
         {
-            if (!house.IsOccupied)
+            if (house.IsOccupied)
             {
-                unoccupiedHouses.Add(house);
+                occupiedHouses.Add(house);
             }
         }
-        return unoccupiedHouses;
+        return occupiedHouses;
     }
 
+    public void TriggerHouseReactivation()
+    {
+        reactivateHouse = true;
+    }
 }

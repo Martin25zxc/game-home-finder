@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6823f1f08b8c7bb41b3044939e5da76a, type: 3}
   m_Name: M house 2
   m_EditorClassIdentifier: 
-  rooms: 50000
-  price: 3
+  rooms: 3
+  price: 5000
   hasGarage: 0
   hasGarden: 1
   allowsPets: 1

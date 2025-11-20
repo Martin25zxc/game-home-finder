@@ -21,7 +21,9 @@ public class FaceManager : MonoBehaviour
 
     private Coroutine temporaryRoutine;
     private Sprite currentDefault;
-    private float expressionDuration = 1.5f;
+    private float expressionDuration = 0.5f;
+
+    public bool isExpressionActive = false;
 
     public enum GeneralState
     {
@@ -49,7 +51,7 @@ public class FaceManager : MonoBehaviour
 
         switch (newState)
         {
-            case GeneralState.Happy: currentDefault = smileExpression; break;
+            case GeneralState.Happy: currentDefault = happyDefault; break;
             case GeneralState.Calm: currentDefault = calmDefault; break;
             case GeneralState.Alert: currentDefault = alertDefault; break;
             case GeneralState.Tired: currentDefault = tiredDefault; break;
@@ -59,7 +61,7 @@ public class FaceManager : MonoBehaviour
     }
 
     // Cambiar temporalmente la expresión
-  
+    
     public void SetTemporaryExpression(Sprite expression)
     {
         if (temporaryRoutine != null)
@@ -68,11 +70,16 @@ public class FaceManager : MonoBehaviour
         temporaryRoutine = StartCoroutine(TemporaryExpressionRoutine(expression, expressionDuration));
     }
 
+
+
+
     private IEnumerator TemporaryExpressionRoutine(Sprite expression, float t)
     {
+        isExpressionActive = true;
         faceImage.sprite = expression;
         yield return new WaitForSeconds(t);
         faceImage.sprite = currentDefault; // volver a la default actual
+        isExpressionActive = false;
         temporaryRoutine = null;
     }
 
@@ -80,11 +87,13 @@ public class FaceManager : MonoBehaviour
     public void ExpressionSmile()
     {
         SetTemporaryExpression(smileExpression);
+        Debug.Log("Smile expression set");
     }
 
     public void ExpressionAngry()
     {
         SetTemporaryExpression(angryExpression);
+        Debug.Log("Angry expression set");
     }
 
     public void ExpressionShock()

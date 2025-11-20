@@ -14,9 +14,12 @@ public class timerDemo : MonoBehaviour
     bool completed;
     bool destroying;
 
+    private FaceManager faceManager;
+
     void Start()
     {
         if (slider1 != null) slider1.maxValue = timeLeft;
+        faceManager = FindFirstObjectByType<FaceManager>();
     }
     void Update()
     {
@@ -68,7 +71,7 @@ public class timerDemo : MonoBehaviour
             StatsManager.Instance.RemovePercent(StatType.Prestige, 0.05f);
             DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.ClientePerdido);
         }
-
+        faceManager.ExpressionSad();
         Destroy(gameObject);
     }
     private IEnumerator TimeDiscountAnimatedRoutine(float tiempo)

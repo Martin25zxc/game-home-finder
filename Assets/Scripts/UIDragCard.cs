@@ -15,6 +15,11 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     GameObject parent;
     ConfirmationPanelManager confirmationPanelManager;
     RaycastHit2D hit;
+
+    
+    private FaceManager faceManager;
+
+
     void Awake()
     {
 
@@ -26,6 +31,13 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         spriteBody = transform.Find("SpriteBody").gameObject;
         mainCamera = Camera.main;
         confirmationPanelManager = transform.GetComponent<ConfirmationPanelManager>();
+
+        faceManager = FindFirstObjectByType<FaceManager>();
+        if (faceManager == null)
+        {
+            Debug.Log("Face manager not found" );
+        }
+       
 
     }
 
@@ -130,10 +142,14 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             }
 
             if (spriteBody != null) spriteBody.SetActive(false);
+
+            // Reacción feliz
+            faceManager.ExpressionSmile();
             Destroy(gameObject);
         }
         else
         {
+            faceManager.ExpressionShock();
             clientTimer.PenalyForMatchError();
             transform.SetParent(parent.transform);
             card.SetActive(true);

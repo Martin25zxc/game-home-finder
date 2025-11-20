@@ -17,6 +17,9 @@ public class FinishGameHandler : MonoBehaviour
     [SerializeField] private TextMeshProUGUI TargetAmountText;
     [SerializeField] private float TargetBalanceToWin = 30000f;
 
+    [Header("Face reaction")]
+    [SerializeField] FaceManager faceManager;
+
     private IEnumerator Start()
     {
         while (StatsManager.Instance == null)
@@ -30,6 +33,10 @@ public class FinishGameHandler : MonoBehaviour
     {
         if (EconomyManager.Instance.GetBalance() >= TargetBalanceToWin)
             TriggerVictory();
+
+        ChangeFace(StatsManager.Instance.GetPercent01(StatType.Prestige),
+                   StatsManager.Instance.GetPercent01(StatType.FinancialHealth),
+                   StatsManager.Instance.GetPercent01(StatType.BossApproval));
 
         if (StatsManager.Instance.GetPercent01(StatType.Prestige) <= 0f
                   || StatsManager.Instance.GetPercent01(StatType.BossApproval) <= 0f
@@ -69,5 +76,31 @@ public class FinishGameHandler : MonoBehaviour
         if (pauseOnEnd) Time.timeScale = 1f;
         Scene current = SceneManager.GetActiveScene();
         SceneManager.LoadScene(current.buildIndex);
+    }
+
+    private void ChangeFace(float currentPrestige, float currentFinance, float currentBossApproval)
+    {
+        if (faceManager == null) return;
+        if (faceManager.isExpressionActive) return;
+
+        if (currentPrestige < 0.15f || currentFinance < 0.15f || currentBossApproval < 0.15f)
+        {
+            faceManager.SetGeneralState(FaceManager.GeneralState.Alert);
+        }
+        else if
+        (currentPrestige < 0.3f || currentFinance < 0.3f || currentBossApproval < 0.3f)
+        {
+            faceManager.SetGeneralState(FaceManager.GeneralState.Tired);
+        }
+        else if (currentPrestige <= 0.5f || currentFinance <= 0.5f || currentBossApproval <= 0.5f)
+        {
+            faceManager.SetGeneralState(FaceManager.GeneralState.Calm);
+        }
+        else
+        {
+            faceManager.SetGeneralState(FaceManager.GeneralState.Happy);
+        }
+
+
     }
 }

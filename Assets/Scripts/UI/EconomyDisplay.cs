@@ -20,6 +20,9 @@ public class MoneyDisplay : MonoBehaviour
     [SerializeField] private Color negativeColor = new(0.9f, 0.2f, 0.2f);
     [SerializeField] private Color neutralColor = new(0.15f, 0.7f, 0.15f);
 
+    [Header("Face reaction")]
+    [SerializeField] FaceManager faceManager;
+
     private float currentAmount;
     private Coroutine animCo;
     private bool subscribed;
@@ -77,6 +80,7 @@ public class MoneyDisplay : MonoBehaviour
 
         currentAmount = EconomyManager.Instance.GetBalance();
         amountText.text = FormatMoney(currentAmount);
+        ChangeFace();
     }
 
     //Reaccion al cambio de balance, cambiando el texto
@@ -133,5 +137,17 @@ public class MoneyDisplay : MonoBehaviour
         // C0 sin decimales!
         string formatted = value.ToString("C0", esAR);
         return formatted.Replace("ARS", "").Trim();
+    }
+
+    private void ChangeFace(){
+        if(faceManager == null) return;
+
+        if(currentAmount < 0){
+            faceManager.SetGeneralState(FaceManager.GeneralState.Alert);
+        } else if (currentAmount == 0){
+            faceManager.SetGeneralState(FaceManager.GeneralState.Calm);
+        } else {
+            faceManager.SetGeneralState(FaceManager.GeneralState.Happy);
+        }
     }
 }

@@ -12375,7 +12375,7 @@ MonoBehaviour:
   losePanel: {fileID: 1132467036}
   pauseOnEnd: 0
   TargetAmountText: {fileID: 154011550}
-  TargetBalanceToWin: 30000
+  TargetBalanceToWin: 80000
   faceManager: {fileID: 458141223987573128}
 --- !u!1001 &1481797799
 PrefabInstance:
@@ -32468,3 +32468,4 @@ SceneRoots:
   - {fileID: 776858814}
   - {fileID: 1621395839}
   - {fileID: 1824375786}
+  

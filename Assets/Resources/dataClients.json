@@ -6,12 +6,17 @@
         {"budget": 50000, "minRooms": 4, "needsGarage": true, "hasPets": false, "wantsGarden": true, "distanceToTransportation": 10},
         {"budget": 75000, "minRooms": 3, "needsGarage": false, "hasPets": true, "wantsGarden": false, "distanceToTransportation": 5},
         {"budget": 60000, "minRooms": 2, "needsGarage": true, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 15},
-        {"budget": 85000, "minRooms": 5, "needsGarage": true, "hasPets": true, "wantsGarden": true, "distanceToTransportation": 8},
+        {"budget": 85000, "minRooms": 4, "needsGarage": true, "hasPets": true, "wantsGarden": true, "distanceToTransportation": 8},
         {"budget": 40000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 20},
         {"budget": 95000, "minRooms": 4, "needsGarage": true, "hasPets": true, "wantsGarden": true, "distanceToTransportation": 7},
         {"budget": 55000, "minRooms": 3, "needsGarage": false, "hasPets": false, "wantsGarden": true, "distanceToTransportation": 12},
         {"budget": 70000, "minRooms": 2, "needsGarage": true, "hasPets": true, "wantsGarden": false, "distanceToTransportation": 6},
         {"budget": 80000, "minRooms": 4, "needsGarage": true, "hasPets": false, "wantsGarden": true, "distanceToTransportation": 9},
-        {"budget": 45000, "minRooms": 1, "needsGarage": false, "hasPets": true, "wantsGarden": false, "distanceToTransportation": 18}        
-     ]
+        {"budget": 45000, "minRooms": 1, "needsGarage": false, "hasPets": true, "wantsGarden": false, "distanceToTransportation": 18},
+        {"budget": 105000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 6},
+        {"budget": 95000,  "minRooms": 2, "needsGarage": false, "hasPets": false, "wantsGarden": true,  "distanceToTransportation": 4},
+        {"budget": 110000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": true,  "distanceToTransportation": 8},
+        {"budget": 90000,  "minRooms": 2, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 10},
+        {"budget": 100000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 12}
+   ]
 }

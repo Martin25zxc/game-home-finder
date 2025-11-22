@@ -18,6 +18,7 @@ public class HouseManager : MonoBehaviour
     [Header("Materials")]
     [SerializeField] Material activeMaterial;
     private Material inactiveMaterial;
+    private bool firstTime = true;
 
 
     [Tooltip("Grid elements to display house data")]
@@ -55,6 +56,7 @@ public class HouseManager : MonoBehaviour
         else
         {
             OccupyHouse();
+            HideSprite();
         }
     }
 
@@ -86,6 +88,12 @@ public class HouseManager : MonoBehaviour
 
     public void VacateHouse()
     {
+        if (firstTime && !startingHouse)
+        {
+            firstTime = false;
+            StartCoroutine(FadeInSprite(2f));
+        }
+        
         isOccupied = false;
         if (vacancyIcon != null) vacancyIcon.SetActive(true);
          if (houseCanvas != null) houseCanvas.enabled = false;
@@ -132,21 +140,35 @@ public class HouseManager : MonoBehaviour
         //Aqui se pueden agregar reacciones visuales segun el score obtenido
         Debug.Log("House " + gameObject.name + " received a score of: " + score);
     }
-    /*
-        private void AssignEasyHouseData()
+   
+   // Hace invisible instantáneamente
+    public void HideSprite()
+    {
+        if (sr == null) return;
+
+        Color c = sr.color;
+        c.a = 0f;
+        sr.color = c;
+    }
+
+    // Fade-in en t segundos
+    public IEnumerator FadeInSprite(float duration)
+    {
+        if (sr == null) yield break;
+
+        float t = 0f;
+        Color c = sr.color;
+        float startAlpha = c.a;
+
+        while (t < duration)
         {
-            var clone = ScriptableObject.CreateInstance<HouseData>();
-            float rand = Random.Range(0.7f, 1.2f);
-            clone.price = Mathf.RoundToInt(houseData.price * rand);
-            int roomsModifier = Random.Range(0, 3);
+            t += Time.deltaTime;
+            c.a = Mathf.Lerp(startAlpha, 1f, t / duration);
+            sr.color = c;
+            yield return null;
+        }
 
-            clone.rooms = Mathf.Max(1, houseData.rooms + (roomsModifier == 0 ? -1 : (roomsModifier == 1 ? 1 : 0)));
-            clone.hasGarage = houseData.hasGarage;
-            clone.hasGarden = houseData.hasGarden;
-            clone.allowsPets = houseData.allowsPets;
-            clone.distanceToTransportation = Mathf.Min(houseData.distanceToTransportation, 8);
-            houseData = clone;
-
-            DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.RespawnVivienda);
-        }*/
+        c.a = 1f;
+        sr.color = c;
+    }
 }

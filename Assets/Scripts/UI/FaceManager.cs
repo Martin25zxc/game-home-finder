@@ -12,6 +12,7 @@ public class FaceManager : MonoBehaviour
     [SerializeField] private Sprite calmDefault;
     [SerializeField] private Sprite alertDefault;
     [SerializeField] private Sprite tiredDefault;
+    [SerializeField] private Sprite dyingDefault;
 
     [Header("Expresiones")]
     [SerializeField] private Sprite smileExpression;
@@ -30,7 +31,8 @@ public class FaceManager : MonoBehaviour
         Happy,
         Calm,
         Alert,
-        Tired
+        Tired,
+        Dying
     }
 
     private GeneralState currentState;
@@ -55,6 +57,7 @@ public class FaceManager : MonoBehaviour
             case GeneralState.Calm: currentDefault = calmDefault; break;
             case GeneralState.Alert: currentDefault = alertDefault; break;
             case GeneralState.Tired: currentDefault = tiredDefault; break;
+            case GeneralState.Dying: currentDefault = dyingDefault; break;
         }
 
         faceImage.sprite = currentDefault;

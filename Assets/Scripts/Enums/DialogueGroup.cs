@@ -8,5 +8,8 @@ public enum DialogueGroup
     Tutorial,
     ClientePerdido,
     ClienteAsignado,
-    RespawnVivienda
+    RespawnVivienda,
+    FacturaVisa,
+    FacturaCredito,
+    FacturaRopa,
 }

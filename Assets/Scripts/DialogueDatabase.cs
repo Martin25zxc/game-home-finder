@@ -271,6 +271,80 @@ public static class DialogueDatabase
             DialogueGroup.RespawnVivienda,
             DialogueSpeaker.Info,
             "Otra oportunidad para cerrar un trato"
+        ), 
+        
+        // ============================================================
+        //  FACTURAS Y GASTOS     FacturaVisa, FacturaCredito, FacturaRopa,
+        // ============================================================
+        new DialogueEntry(
+            "invoice_01",
+            DialogueGroup.FacturaVisa,
+            DialogueSpeaker.Invoice,
+            "Has recibido una factura de tu tarjeta Visa por $300",
+            3600f,
+            300f
+        ),
+
+        new DialogueEntry(
+            "invoice_02",
+            DialogueGroup.FacturaVisa,
+            DialogueSpeaker.Invoice,
+            "Llego la factura mensual de tu tarjeta Visa por $350",
+            3600f,
+            350f
+        ),
+
+        new DialogueEntry(
+            "invoice_03",
+            DialogueGroup.FacturaVisa,
+            DialogueSpeaker.Invoice,
+            "Toca pagar la factura de tu tarjeta Visa: $300",
+            3600f,
+            300f
+        ),
+        new DialogueEntry(
+            "invoice_04",
+            DialogueGroup.FacturaCredito,
+            DialogueSpeaker.Invoice,
+            "Hay que pagar la cuota del auto: $350",
+            3600f,
+            350f
+        ),
+
+        new DialogueEntry(
+            "invoice_05",
+            DialogueGroup.FacturaCredito,
+            DialogueSpeaker.Invoice,
+            "Pago mensual del credito hipotecario: $400",
+            3600f,
+            400f
+        ),
+
+        new DialogueEntry(
+            "invoice_06",
+            DialogueGroup.FacturaRopa,
+            DialogueSpeaker.Invoice,
+            "Se te rompio tu camisa favorita, compras una nueva por $225",
+            3600f,
+            225f
+        ),
+
+        new DialogueEntry(
+            "invoice_07",
+            DialogueGroup.FacturaRopa,
+            DialogueSpeaker.Invoice,
+            "Las zapas se ven terribles, compras un par nuevo por $210",
+            3600f,
+            210f
+        ),
+
+        new DialogueEntry(
+            "invoice_08",
+            DialogueGroup.FacturaRopa,
+            DialogueSpeaker.Invoice,
+            "Se largo la lluvia y no tenes abrigo, compras un impermeable por $250",
+            3600f,
+            250f
         ),
     };
 }
@@ -283,12 +357,14 @@ public class DialogueEntry
     public DialogueSpeaker speaker;
     [TextArea] public string text;
     public float duration = 5f;
-    public DialogueEntry(string id, DialogueGroup group, DialogueSpeaker speaker, string text, float duration = 5f)
+    public float cost = 0f;
+    public DialogueEntry(string id, DialogueGroup group, DialogueSpeaker speaker, string text, float duration = 5f, float cost = 0f)
     {
         this.id = id;
         this.group = group;
         this.speaker = speaker;
         this.text = text;
         this.duration = duration;
+        this.cost = cost;
     }
 }

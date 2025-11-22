@@ -11,6 +11,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private GameObject thoughtBubblePrefab;
     [SerializeField] private GameObject infoBubblePrefab;
     [SerializeField] private GameObject bossBubblePrefab;
+    [SerializeField] private GameObject invoiceBubblePrefab;
 
     [Header("Zonas del Canvas")]
     [SerializeField] private RectTransform dialogueCanvas;
@@ -103,7 +104,7 @@ public class DialogueManager : MonoBehaviour
 
         Transform parent;
 
-        if (entry.speaker == DialogueSpeaker.Boss)
+        if (entry.speaker == DialogueSpeaker.Boss || entry.speaker == DialogueSpeaker.Invoice)
         {
             parent = (playAreaZone != null) ? (Transform)playAreaZone : (Transform)dialogueCanvas;
         }
@@ -122,6 +123,12 @@ public class DialogueManager : MonoBehaviour
         RectTransform rt = bubble.GetComponent<RectTransform>();
         PositionBubble(entry.speaker, rt);
 
+        if (entry.speaker == DialogueSpeaker.Invoice)
+        {
+            var invoice = bubble.GetComponent<DialogueInvoiceUIHandler>();
+            if (invoice != null)
+                invoice.Init(entry);
+        }
         StartCoroutine(AutoDestroy(bubble, entry.duration));
     }
 
@@ -136,6 +143,7 @@ public class DialogueManager : MonoBehaviour
             case DialogueSpeaker.ProtagonistThought: return thoughtBubblePrefab;
             case DialogueSpeaker.Info: return infoBubblePrefab;
             case DialogueSpeaker.Boss: return bossBubblePrefab;
+            case DialogueSpeaker.Invoice: return invoiceBubblePrefab;
             default: return null;
         }
     }
@@ -144,7 +152,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (rt == null) return;
 
-        if (speaker == DialogueSpeaker.Boss)
+        if (speaker == DialogueSpeaker.Boss || speaker == DialogueSpeaker.Invoice)
         {
             if (playAreaZone == null) return;
 

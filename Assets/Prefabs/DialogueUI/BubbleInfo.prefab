@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8995869109093948530}
   - component: {fileID: 7791936423283184325}
   - component: {fileID: 9210995552660247523}
-  - component: {fileID: 4646014571988887955}
+  - component: {fileID: -3543629071634934739}
   m_Layer: 5
   m_Name: BubbleInfo
   m_TagString: Untagged
@@ -105,7 +105,7 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &4646014571988887955
+--- !u!114 &-3543629071634934739
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

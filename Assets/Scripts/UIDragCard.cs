@@ -129,7 +129,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             if (gameCountdownTimer != null)
             {
                 float before = gameCountdownTimer.GetRemainingTime();
-                var extraTime = 8f + StatsManager.Instance.GetPercent01(StatType.FinancialHealth) * 7f;
+                var extraTime = 5f + StatsManager.Instance.GetPercent01(StatType.FinancialHealth) * 5f;
                 gameCountdownTimer.AddTime(extraTime);
                 float after = gameCountdownTimer.GetRemainingTime();
 

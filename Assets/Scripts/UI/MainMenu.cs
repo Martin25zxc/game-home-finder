@@ -7,4 +7,14 @@ public class MainMenu : MonoBehaviour
     {
         SceneManager.LoadScene("GameScene");
     }
+
+    public void Manual()
+    {
+        SceneManager.LoadScene("ManualScene");
+    }
+
+    public void Credits()
+    {
+        SceneManager.LoadScene("CreditsScene");
+    }
 }

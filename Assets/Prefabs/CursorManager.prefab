@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5757560634440210423
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6306928421660515503}
+  - component: {fileID: 2074548649557430272}
+  m_Layer: 0
+  m_Name: CursorManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6306928421660515503
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5757560634440210423}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.253689, y: 3.6832411, z: -0.011023174}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2074548649557430272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5757560634440210423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 746958c193a4e8944a9358486d172d89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cursorDefault: {fileID: 2800000, guid: 82f26efc8a1757f489c429dfd413f394, type: 3}
+  cursorHouse: {fileID: 2800000, guid: 42de6b7191b422e46bd8a040a31b20e0, type: 3}
+  cursorUI: {fileID: 2800000, guid: 1d228073edf904640932ca4821f3a360, type: 3}
+  cursorBlocked: {fileID: 2800000, guid: 21717f1aabc7c42449f8f8d94214d267, type: 3}
+  cursorCardHover: {fileID: 2800000, guid: 2fd82db8f96ff26448493275fb0189a4, type: 3}
+  cursorCardGrab: {fileID: 2800000, guid: 471bbbd253fd0224eb2d881d7dc54ef1, type: 3}
+  cursorUIClick: {fileID: 2800000, guid: f3d14b296a82221468f274dee92d4744, type: 3}
+  hotspot: {x: 0, y: 0}
+  cursorMode: 0
+  hideSystemCursor: 0

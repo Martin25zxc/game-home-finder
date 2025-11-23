@@ -14,5 +14,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/VictoryMenu.unity
     guid: 88444d8d477093c4d98df8352bf68295
+  - enabled: 1
+    path: Assets/Scenes/ManualScene.unity
+    guid: 78f5b33648bf6b64f84af519d701d28e
+  - enabled: 1
+    path: Assets/Scenes/CreditsScene.unity
+    guid: 7bb2f25fd909e024f8f2a0db15c5513c
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

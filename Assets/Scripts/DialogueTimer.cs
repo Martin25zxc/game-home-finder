@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using Unity.VisualScripting.Antlr3.Runtime.Misc;
 
 public class DialogueTimer : MonoBehaviour
 {
@@ -11,12 +10,13 @@ public class DialogueTimer : MonoBehaviour
     private readonly float fifthDelay = 28f;
 
     private readonly float firstBossDelay = 35f;
-    private readonly float bossMinInterval = 15f;
+    private readonly float bossMaxExtraPenalty = 10f;
+    private readonly float bossMinInterval = 25f;
     private readonly float bossMaxInterval = 35f;
 
-    private readonly float firstInvoiceDelay = 20f;
+    private readonly float firstInvoiceDelay = 40f;
     private readonly float invoiceMinInterval = 20f;
-    private readonly float invoiceMaxInterval = 60f;
+    private readonly float invoiceMaxInterval = 40f;
 
     private readonly string firstDialogueId = "tutorial_01";
     private readonly string secondDialogueId = "tutorial_02";
@@ -45,17 +45,26 @@ public class DialogueTimer : MonoBehaviour
 
         while (true)
         {
-            // por si la escena cambia o destruyen el manager
-            if (DialogueManager.Instance != null)
+            float approval = StatsManager.Instance.GetPercent01(StatType.BossApproval);
+
+            if (approval < 0.7f && DialogueManager.Instance != null)
             {
-                if (StatsManager.Instance.GetPercent01(StatType.BossApproval) < 0.7f)
-                {
-                    DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.JefePresion);
-                }
+                DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.JefePresion);
             }
 
             // esperar un intervalo random
-            float wait = Random.Range(bossMinInterval, bossMaxInterval);
+            float baseWait = Random.Range(bossMinInterval, bossMaxInterval);
+
+            float penaltyFactor = Mathf.Clamp01((0.7f - approval) / 0.7f);
+
+            float penaltySeconds = bossMaxExtraPenalty * penaltyFactor;
+
+            float wait = baseWait - penaltySeconds;
+
+            float minWaitClamp = 1f;
+            if (wait < minWaitClamp)
+                wait = minWaitClamp;
+
             yield return new WaitForSeconds(wait);
         }
     }

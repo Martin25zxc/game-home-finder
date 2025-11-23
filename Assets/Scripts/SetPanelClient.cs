@@ -13,6 +13,7 @@ public class SetPanelClient : MonoBehaviour
     private Image petsImage;
     private Image gardenImage;
     private Image busImage;
+    private Image schoolImage;
     [SerializeField] private ClientData clientData;
 
     public void SetClientData(ClientData value) { clientData = value; }
@@ -28,6 +29,7 @@ public class SetPanelClient : MonoBehaviour
         petsImage = card.transform.Find("pets").GetComponentInChildren<Image>();
         gardenImage = card.transform.Find("garden").GetComponentInChildren<Image>();
         busImage = card.transform.Find("bus").GetComponentInChildren<Image>();
+        schoolImage = card.transform.Find("school").GetComponentInChildren<Image>();
         SetDetails();
     }
 
@@ -55,6 +57,10 @@ public class SetPanelClient : MonoBehaviour
         if (!clientData.preferCloseToTransport)
         {
             busImage.color = Color.black;
+        }
+        if (!clientData.preferCloseToSchool)
+        {
+            schoolImage.color = Color.black;
         }
     }
 }

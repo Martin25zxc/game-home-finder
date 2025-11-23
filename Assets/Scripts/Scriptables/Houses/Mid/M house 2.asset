@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: M house 2
   m_EditorClassIdentifier: 
   rooms: 3
-  price: 5000
+  price: 50000
   hasGarage: 0
-  hasGarden: 1
   allowsPets: 1
+  hasGarden: 1
   closeToTransport: 0
   closeToSchool: 1

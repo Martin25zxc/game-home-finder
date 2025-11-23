@@ -1050,6 +1050,7 @@ GameObject:
   - component: {fileID: 6558129614049661498}
   - component: {fileID: 1785180160078518050}
   - component: {fileID: 7243906392792449638}
+  - component: {fileID: 8200181862692703705}
   m_Layer: 5
   m_Name: card
   m_TagString: Untagged
@@ -1145,6 +1146,21 @@ MonoBehaviour:
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 1
+--- !u!114 &8200181862692703705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5280058495277886210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5362936195121378447
 GameObject:
   m_ObjectHideFlags: 0

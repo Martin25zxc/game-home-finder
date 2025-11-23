@@ -108,6 +108,14 @@ PrefabInstance:
       propertyPath: m_text
       value: Manual
       objectReference: {fileID: 0}
+    - target: {fileID: 4431669532401064506, guid: 29478414df60b7f41a9c9a416998e9b2, type: 3}
+      propertyPath: m_fontSize
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431669532401064506, guid: 29478414df60b7f41a9c9a416998e9b2, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8509880120054170050, guid: 29478414df60b7f41a9c9a416998e9b2, type: 3}
       propertyPath: m_Name
       value: ButtonManual Variant

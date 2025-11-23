@@ -106,7 +106,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4431669532401064506, guid: 29478414df60b7f41a9c9a416998e9b2, type: 3}
       propertyPath: m_text
-      value: "Cr\xE9ditos "
+      value: 'Creditos '
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431669532401064506, guid: 29478414df60b7f41a9c9a416998e9b2, type: 3}
+      propertyPath: m_fontSize
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431669532401064506, guid: 29478414df60b7f41a9c9a416998e9b2, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 8509880120054170050, guid: 29478414df60b7f41a9c9a416998e9b2, type: 3}
       propertyPath: m_Name

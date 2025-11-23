@@ -146,6 +146,7 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
             // Reacción feliz
             faceManager.ExpressionSmile();
+            SFXManager.Instance.PlaySFX("cash");
             Destroy(gameObject);
         }
         else

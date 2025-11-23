@@ -93,7 +93,7 @@ public class HouseManager : MonoBehaviour
             firstTime = false;
             StartCoroutine(FadeInSprite(2f));
         }
-        
+        SFXManager.Instance.PlaySFX("doorbell");
         isOccupied = false;
         if (vacancyIcon != null) vacancyIcon.SetActive(true);
          if (houseCanvas != null) houseCanvas.enabled = false;

@@ -2,21 +2,22 @@
     "names": ["Rosa", "Alejandro", "Sofía", "Javier", "Laura", "Miguel", "Paula", "Diego", "Andrea", "Carlos", "Valeria", "Roberto", "Cristina", "Daniel", "Lucía", "Pedro", "Irene", "Fernando", "Clara", "Ricardo", "Elena", "Guillermo", "Mónica", "Esteban", "Patricia", "Alberto", "Eva", "Raúl", "Nuria", "Joaquín"],
     "lastnames": ["Navarro", "García", "Rodríguez", "Fernández", "López", "Martínez", "Sánchez", "Pérez", "Gómez", "Jiménez", "Ruiz", "Díaz", "Moreno", "Muñoz", "Romero", "Suárez", "Sáenz", "Crespo", "Herrera", "Martín", "Ruiz", "Torres", "Flores", "Vázquez", "Castro", "Ramos", "Morales", "Núñez", "Chávez", "Ortiz"],
     "requirements":
-     [
-        {"budget": 50000, "minRooms": 4, "needsGarage": true, "hasPets": false, "wantsGarden": true, "distanceToTransportation": 10},
-        {"budget": 75000, "minRooms": 3, "needsGarage": false, "hasPets": true, "wantsGarden": false, "distanceToTransportation": 5},
-        {"budget": 60000, "minRooms": 2, "needsGarage": true, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 15},
-        {"budget": 85000, "minRooms": 4, "needsGarage": true, "hasPets": true, "wantsGarden": true, "distanceToTransportation": 8},
-        {"budget": 40000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 20},
-        {"budget": 95000, "minRooms": 4, "needsGarage": true, "hasPets": true, "wantsGarden": true, "distanceToTransportation": 7},
-        {"budget": 55000, "minRooms": 3, "needsGarage": false, "hasPets": false, "wantsGarden": true, "distanceToTransportation": 12},
-        {"budget": 70000, "minRooms": 2, "needsGarage": true, "hasPets": true, "wantsGarden": false, "distanceToTransportation": 6},
-        {"budget": 80000, "minRooms": 4, "needsGarage": true, "hasPets": false, "wantsGarden": true, "distanceToTransportation": 9},
-        {"budget": 45000, "minRooms": 1, "needsGarage": false, "hasPets": true, "wantsGarden": false, "distanceToTransportation": 18},
-        {"budget": 105000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 6},
-        {"budget": 95000,  "minRooms": 2, "needsGarage": false, "hasPets": false, "wantsGarden": true,  "distanceToTransportation": 4},
-        {"budget": 110000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": true,  "distanceToTransportation": 8},
-        {"budget": 90000,  "minRooms": 2, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 10},
-        {"budget": 100000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "distanceToTransportation": 12}
+   [
+      {"budget": 50000,  "minRooms": 4, "needsGarage": true,  "hasPets": false, "wantsGarden": true,  "preferCloseToTransport": false, "preferCloseToSchool": true},
+      {"budget": 75000,  "minRooms": 3, "needsGarage": false, "hasPets": true,  "wantsGarden": false, "preferCloseToTransport": true,  "preferCloseToSchool": false},
+      {"budget": 60000,  "minRooms": 2, "needsGarage": true,  "hasPets": false, "wantsGarden": false, "preferCloseToTransport": false, "preferCloseToSchool": false},
+      {"budget": 85000,  "minRooms": 4, "needsGarage": true,  "hasPets": true,  "wantsGarden": true,  "preferCloseToTransport": true,  "preferCloseToSchool": true},
+      {"budget": 40000,  "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "preferCloseToTransport": false, "preferCloseToSchool": false},
+      {"budget": 95000,  "minRooms": 4, "needsGarage": true,  "hasPets": true,  "wantsGarden": true,  "preferCloseToTransport": true,  "preferCloseToSchool": true},
+      {"budget": 55000,  "minRooms": 3, "needsGarage": false, "hasPets": false, "wantsGarden": true,  "preferCloseToTransport": false, "preferCloseToSchool": true},
+      {"budget": 70000,  "minRooms": 2, "needsGarage": true,  "hasPets": true,  "wantsGarden": false, "preferCloseToTransport": true,  "preferCloseToSchool": false},
+      {"budget": 80000,  "minRooms": 4, "needsGarage": true,  "hasPets": false, "wantsGarden": true,  "preferCloseToTransport": true,  "preferCloseToSchool": true},
+      {"budget": 45000,  "minRooms": 1, "needsGarage": false, "hasPets": true,  "wantsGarden": false, "preferCloseToTransport": false, "preferCloseToSchool": false},
+      {"budget": 105000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "preferCloseToTransport": true,  "preferCloseToSchool": false},
+      {"budget": 95000,  "minRooms": 2, "needsGarage": false, "hasPets": false, "wantsGarden": true,  "preferCloseToTransport": true,  "preferCloseToSchool": true},
+      {"budget": 110000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": true,  "preferCloseToTransport": true,  "preferCloseToSchool": true},
+      {"budget": 90000,  "minRooms": 2, "needsGarage": false, "hasPets": false, "wantsGarden": false, "preferCloseToTransport": false, "preferCloseToSchool": false},
+      {"budget": 100000, "minRooms": 1, "needsGarage": false, "hasPets": false, "wantsGarden": false, "preferCloseToTransport": false, "preferCloseToSchool": true}
    ]
+
 }

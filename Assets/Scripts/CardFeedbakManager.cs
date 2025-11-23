@@ -8,6 +8,7 @@ public class CardFeedbakManager : MonoBehaviour
 
     Dictionary<string, float> matchValues;
     [SerializeField] Sprite resulItem_greenCheck;
+    [SerializeField] Sprite resulItem_blueCheck;
     [SerializeField] Sprite resulItem_redCross;
     [SerializeField] Sprite resulItem_yellowCheck;
     [SerializeField] GameObject parentTransform;
@@ -42,6 +43,10 @@ public class CardFeedbakManager : MonoBehaviour
             else if (value == 0f)
             {
                 im.sprite = resulItem_redCross;
+            }
+            else if (value > 1f)
+            {
+                im.sprite = resulItem_blueCheck;
             }
             else
             {

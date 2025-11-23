@@ -499,6 +499,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 815e112c59231b14cacbba305b78fe89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingHouse: 0
   houseData: {fileID: 0}
   vacancyIcon: {fileID: 1868589797030184472}
   houseCanvas: {fileID: 1082525513946356704}
@@ -1083,10 +1084,10 @@ RectTransform:
   m_Children:
   - {fileID: 2418213089581562289}
   - {fileID: 3744261473157271174}
-  - {fileID: 4515043553894080245}
-  - {fileID: 8279426611166764229}
   - {fileID: 9103290500269019032}
   - {fileID: 828217873088382211}
+  - {fileID: 4515043553894080245}
+  - {fileID: 8279426611166764229}
   m_Father: {fileID: 8621109569697422091}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

@@ -16,5 +16,6 @@ public class RequirementsClient
     public bool needsGarage;
     public bool hasPets;
     public bool wantsGarden;
-    public float? distanceToTransportation;
+    public bool preferCloseToSchool;
+    public bool preferCloseToTransport;
 }

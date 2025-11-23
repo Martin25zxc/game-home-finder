@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [SerializeField] GameObject prefabMatchCard;
+
+   
+
     private RectTransform rectTransform;
     private Canvas canvas;
     private Collider2D lastHouse;
@@ -146,7 +149,14 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
             // Reacción feliz
             faceManager.ExpressionSmile();
+            // Sonido de dinero
             SFXManager.Instance.PlaySFX("cash");
+           
+            // Animaciones de dinero y tiempo extra
+            houseManager.AddMoneyAnimation();
+            houseManager.AddTimeAnimation();
+            
+            // Destruir tarjeta
             Destroy(gameObject);
         }
         else

@@ -9,6 +9,8 @@ TagManager:
   - CityZone
   - Icons
   - UI
+  - MoneyFlyer
+  - TimeFlyer
   layers:
   - Default
   - TransparentFX

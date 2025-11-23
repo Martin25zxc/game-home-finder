@@ -37,10 +37,16 @@ public class HouseManager : MonoBehaviour
     private Collider2D col;
     private SpriteRenderer sr;
 
+    UIFlyToTarget addMoney;
+    UIFlyToTarget addtime;
+
     void Awake()
     {
         col = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
+
+        addMoney = GameObject.FindGameObjectWithTag("MoneyFlyer").GetComponent<UIFlyToTarget>();
+        addtime = GameObject.FindGameObjectWithTag("TimeFlyer").GetComponent<UIFlyToTarget>();
     }
 
     void Start()
@@ -135,10 +141,20 @@ public class HouseManager : MonoBehaviour
         return status ? Color.white : Color.black;
     }
 
-    public void ReactToScore(float score)
+    public void AddMoneyAnimation()
     {
-        //Aqui se pueden agregar reacciones visuales segun el score obtenido
-        Debug.Log("House " + gameObject.name + " received a score of: " + score);
+        if (addMoney != null)
+        {
+            addMoney.FlyFromWorld(transform.position);
+        }       
+    }
+
+    public void AddTimeAnimation()
+    {
+        if (addtime != null)
+        {
+            addtime.FlyFromWorld(transform.position);
+        }
     }
    
    // Hace invisible instantáneamente

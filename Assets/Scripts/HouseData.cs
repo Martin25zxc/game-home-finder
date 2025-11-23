@@ -8,10 +8,9 @@ public class HouseData : ScriptableObject
     public int rooms;
     public int price;
     public bool hasGarage;
-    public bool hasGarden;
     public bool allowsPets;
+    [Header("Opcionales")]
+    public bool hasGarden;
     public bool closeToTransport;
     public bool closeToSchool;
-    
-
 }

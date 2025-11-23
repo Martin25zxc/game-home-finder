@@ -120,9 +120,10 @@ public class UIDragCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
             EconomyManager.Instance.Add(houseData.price * 0.1f);
 
-            var prestigeGain = 0.08f * matchResult;
-            var bossApprovalGain = 0.07f * matchResult;
-            var financeGain = 0.05f * matchResult;
+            // Antes del nerf 0.08f, 0.07f, 0.05f
+            var prestigeGain = 0.03f * matchResult;
+            var bossApprovalGain = 0.02f * matchResult;
+            var financeGain = 0.01f * matchResult;
 
             StatsManager.Instance.ApplySaleOutcome(prestigeGain, bossApprovalGain, financeGain);
             DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.ClienteAsignado);

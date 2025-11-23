@@ -35,7 +35,8 @@ public class ClientCreator : MonoBehaviour
         scriptableClient.needsGarage = requirements.needsGarage;
         scriptableClient.hasPets = requirements.hasPets;
         scriptableClient.wantsGarden = requirements.wantsGarden;
-        scriptableClient.distanceToTransportation = requirements.distanceToTransportation;
+        scriptableClient.preferCloseToSchool = requirements.preferCloseToSchool;
+        scriptableClient.preferCloseToTransport = requirements.preferCloseToTransport;
         analyseHouse = clientCard.GetComponent<AnalyseHouse>();
         setPanelClient = clientCard.GetComponent<SetPanelClient>();
         analyseHouse.SetClientData(scriptableClient);

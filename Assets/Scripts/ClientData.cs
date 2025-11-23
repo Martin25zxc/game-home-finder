@@ -5,18 +5,15 @@ public class ClientData : ScriptableObject
 {
     [Header("Client data")]
     public string clientName;
-    public int familyMembers;
     public float budget;
     public bool hasPets;
-    public bool hasKids;
     public bool needsGarage;
     public int minRooms;
     public bool wantsGarden;
-    public float? distanceToTransportation;
+    public bool preferCloseToSchool;
+    public bool preferCloseToTransport;
 
     [Header("Preferences")]
     public string[] nearbyPreferences;
     public string[] extraPreferences;
-
-    
-}   
+}

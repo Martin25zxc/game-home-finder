@@ -14,9 +14,9 @@ public class SetPanelClient : MonoBehaviour
     private Image gardenImage;
     private Image busImage;
     [SerializeField] private ClientData clientData;
-    
+
     public void SetClientData(ClientData value) { clientData = value; }
-    
+
     void Start()
     {
         card = transform.Find("card").gameObject;
@@ -35,9 +35,12 @@ public class SetPanelClient : MonoBehaviour
     {
         clientNameText.text = clientData.clientName;
         budgetText.text = "$ " + clientData.budget.ToString();
-        busText.text = clientData.distanceToTransportation.HasValue ? clientData.distanceToTransportation.Value + " km" : "";
         roomsText.text = clientData.minRooms.ToString();
         if (!clientData.needsGarage)
+        {
+            carImage.color = Color.black;
+        }
+        if (!clientData.preferCloseToTransport)
         {
             carImage.color = Color.black;
         }
@@ -49,7 +52,7 @@ public class SetPanelClient : MonoBehaviour
         {
             gardenImage.color = Color.black;
         }
-        if (!clientData.distanceToTransportation.HasValue)
+        if (!clientData.preferCloseToTransport)
         {
             busImage.color = Color.black;
         }

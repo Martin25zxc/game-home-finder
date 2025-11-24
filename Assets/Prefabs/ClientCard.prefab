@@ -1667,7 +1667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slider1: {fileID: 6927067825814108939}
   slider2: {fileID: 8154046995768614120}
-  timeLeft: 18.7
+  timeLeft: 120
   deathDuration: 2
   cardAnim: {fileID: 6996735570057770688}
 --- !u!114 &1217320983413184763

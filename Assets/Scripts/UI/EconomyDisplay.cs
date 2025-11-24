@@ -18,6 +18,7 @@ public class MoneyDisplay : MonoBehaviour
     [SerializeField] private AnimationCurve easing = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [SerializeField] private Color positiveColor = new(0.15f, 0.8f, 0.15f);
     [SerializeField] private Color negativeColor = new(0.9f, 0.2f, 0.2f);
+    [SerializeField] private Color negativeIdleColor = new(0.9f, 0.2f, 0.2f);
     [SerializeField] private Color neutralColor = new(0.15f, 0.7f, 0.15f);
 
     [Header("Face reaction")]
@@ -119,15 +120,16 @@ public class MoneyDisplay : MonoBehaviour
 
         // Volver a color neutro
         float back = 0f;
+        var idleColor = toAmount < 0 ? negativeIdleColor : neutralColor;
         while (back < 1f)
         {
             if (amountText == null) yield break;
             back += Time.unscaledDeltaTime / 0.25f;
-            amountText.color = Color.Lerp(tint, neutralColor, back);
+            amountText.color = Color.Lerp(tint, idleColor, back);
             yield return null;
         }
 
-        if (amountText != null) amountText.color = neutralColor;
+        if (amountText != null) amountText.color = idleColor;
         animCo = null;
     }
 
@@ -139,14 +141,20 @@ public class MoneyDisplay : MonoBehaviour
         return formatted.Replace("ARS", "").Trim();
     }
 
-    private void ChangeFace(){
-        if(faceManager == null) return;
+    private void ChangeFace()
+    {
+        if (faceManager == null) return;
 
-        if(currentAmount < 0){
+        if (currentAmount < 0)
+        {
             faceManager.SetGeneralState(FaceManager.GeneralState.Alert);
-        } else if (currentAmount == 0){
+        }
+        else if (currentAmount == 0)
+        {
             faceManager.SetGeneralState(FaceManager.GeneralState.Calm);
-        } else {
+        }
+        else
+        {
             faceManager.SetGeneralState(FaceManager.GeneralState.Happy);
         }
     }

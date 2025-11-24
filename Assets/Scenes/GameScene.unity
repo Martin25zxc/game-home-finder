@@ -5426,7 +5426,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   positiveColor: {r: 0.15, g: 0.8, b: 0.15, a: 1}
-  negativeColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
+  negativeColor: {r: 0.8627451, g: 0.19607843, b: 0.19607843, a: 1}
+  negativeIdleColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
   neutralColor: {r: 0.15, g: 0.7, b: 0.15, a: 1}
   faceManager: {fileID: 0}
 --- !u!114 &765764377
@@ -6008,6 +6009,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   positiveColor: {r: 0.15, g: 0.8, b: 0.15, a: 1}
   negativeColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
+  negativeIdleColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
   neutralColor: {r: 0.15, g: 0.7, b: 0.15, a: 1}
   faceManager: {fileID: 0}
 --- !u!114 &891535799

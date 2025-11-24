@@ -1072,6 +1072,7 @@ MonoBehaviour:
   - {fileID: -4178046375966092550, guid: 96d53e8671ebb14468ac08fa3a9e91f2, type: 3}
   - {fileID: 4130640169021434097, guid: 577c34e937069d74aaac4d4dc4f2115d, type: 3}
   - {fileID: 3465286685962602723, guid: a2a0dc1087d07fa4781a2761b8795528, type: 3}
+  - {fileID: 7028616704906629411, guid: 92ade2312148a944ab21628e577fbe92, type: 3}
   sceneToLoadOnExit: MainMenu
 --- !u!114 &1804498005
 MonoBehaviour:

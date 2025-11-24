@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SFXManager : MonoBehaviour
+public class SFXManager : MonoBehaviour, IToggleMuted
 {
     public static SFXManager Instance;
 
@@ -53,5 +53,14 @@ public class SFXManager : MonoBehaviour
                 return clip;
         }
         return null;
+    }
+    public bool IsMuted
+    {
+        get => audioSource != null && audioSource.mute;
+    }
+    public void ToggleMuted()
+    {
+        if (audioSource == null) return;
+        audioSource.mute = !audioSource.mute;
     }
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class MusicManager : MonoBehaviour
+public class MusicManager : MonoBehaviour, IToggleMuted
 {
     [Header("Setup")]
     [SerializeField] private AudioClip musicClip;

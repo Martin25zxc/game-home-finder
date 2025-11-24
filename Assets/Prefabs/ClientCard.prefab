@@ -1521,14 +1521,15 @@ GameObject:
   m_Component:
   - component: {fileID: 5654625326677806550}
   - component: {fileID: 8906589293183751579}
+  - component: {fileID: 2996439355046675766}
+  - component: {fileID: 763756248799489049}
   - component: {fileID: 6292373553954564116}
   - component: {fileID: 3704323670025066642}
   - component: {fileID: 1217320983413184763}
-  - component: {fileID: 763756248799489049}
-  - component: {fileID: 2996439355046675766}
   - component: {fileID: 3817573169663258538}
   - component: {fileID: 4947778454137815040}
   - component: {fileID: 148105516043210596}
+  - component: {fileID: 6996735570057770688}
   m_Layer: 5
   m_Name: ClientCard
   m_TagString: Untagged
@@ -1566,75 +1567,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4356439394833998846}
   m_CullTransparentMesh: 1
---- !u!114 &6292373553954564116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4356439394833998846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14c88f49ec805524390c7cd0914420ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  clientData: {fileID: 0}
---- !u!114 &3704323670025066642
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4356439394833998846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56f23833ee6e76d46b7817299e1e7ae6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  slider1: {fileID: 6927067825814108939}
-  slider2: {fileID: 8154046995768614120}
-  timeLeft: 120
-  deathDuration: 2
---- !u!114 &1217320983413184763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4356439394833998846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46b7ca0ce7f2b6f4189283742c44efce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  clientData: {fileID: 0}
---- !u!50 &763756248799489049
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4356439394833998846}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!61 &2996439355046675766
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1681,6 +1613,76 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!50 &763756248799489049
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &6292373553954564116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c88f49ec805524390c7cd0914420ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clientData: {fileID: 0}
+--- !u!114 &3704323670025066642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56f23833ee6e76d46b7817299e1e7ae6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slider1: {fileID: 6927067825814108939}
+  slider2: {fileID: 8154046995768614120}
+  timeLeft: 18.7
+  deathDuration: 2
+  cardAnim: {fileID: 6996735570057770688}
+--- !u!114 &1217320983413184763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46b7ca0ce7f2b6f4189283742c44efce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clientData: {fileID: 0}
 --- !u!114 &3817573169663258538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1720,6 +1722,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panel: {fileID: 2310612330110378049}
   messageText: {fileID: 5222854283272677968}
+--- !u!114 &6996735570057770688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356439394833998846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c018f0aea5cde024bab2a85bc2741e1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cardClient: {fileID: 1785180160078518050}
 --- !u!1 &4587064527031723336
 GameObject:
   m_ObjectHideFlags: 0

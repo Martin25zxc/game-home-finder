@@ -9,6 +9,7 @@ public class timerDemo : MonoBehaviour
     [SerializeField]
     float timeLeft = 120f;
     [SerializeField] float deathDuration = 2f;
+    [SerializeField] CardClientAnim cardAnim;
     int timeAnterior;
 
     bool completed;
@@ -46,7 +47,14 @@ public class timerDemo : MonoBehaviour
             StartCoroutine(TimeDiscountAnimatedRoutine(timeAnterior - (int)timeLeft));
             timeAnterior = (int)timeLeft;
         }
-
+        if ((int)timeLeft == 10)
+        {
+            cardAnim.ChangeColor();
+        }
+        if ((int)timeLeft == 5)
+        {
+            StartCoroutine(cardAnim.countDownAnim());
+        }
 
         if (timeLeft <= 0f)
         {

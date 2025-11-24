@@ -18093,6 +18093,9 @@ MonoBehaviour:
   sfxClips:
   - {fileID: 8300000, guid: 6cfc6bb571962ac428325956d20333a4, type: 3}
   - {fileID: 8300000, guid: 13f4f449558e6c74c9a47ef0f85af15d, type: 3}
+  - {fileID: 8300000, guid: bdae4e7b784b088409a1a2acb812082b, type: 3}
+  - {fileID: 8300000, guid: 9002b059b2c617140be1ccdc8b935ecd, type: 3}
+  - {fileID: 8300000, guid: 02cc72ec66adef446a1be527d86333d8, type: 3}
 --- !u!1 &1745192956
 GameObject:
   m_ObjectHideFlags: 0

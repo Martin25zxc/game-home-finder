@@ -17,6 +17,7 @@ public class CursorInteractable : MonoBehaviour, IPointerEnterHandler, IPointerE
     public void OnPointerDown(PointerEventData eventData)
     {
         CursorManager.Instance.SetUIClick();
+        SFXManager.Instance.PlaySFX("click");
     }
 
     public void OnPointerUp(PointerEventData eventData)

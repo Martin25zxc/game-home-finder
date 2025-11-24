@@ -94,6 +94,7 @@ public class timerDemo : MonoBehaviour
             DialogueManager.Instance.ShowRandomFromGroup(DialogueGroup.ClientePerdido);
         }
         faceManager.ExpressionSad();
+        SFXManager.Instance.PlaySFX("angry");
         Destroy(gameObject);
     }
     private IEnumerator TimeDiscountAnimatedRoutine(float tiempo)

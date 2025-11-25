@@ -44,13 +44,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746958c193a4e8944a9358486d172d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cursorDefault: {fileID: 2800000, guid: 82f26efc8a1757f489c429dfd413f394, type: 3}
-  cursorHouse: {fileID: 2800000, guid: 42de6b7191b422e46bd8a040a31b20e0, type: 3}
-  cursorUI: {fileID: 2800000, guid: 1d228073edf904640932ca4821f3a360, type: 3}
-  cursorBlocked: {fileID: 2800000, guid: 21717f1aabc7c42449f8f8d94214d267, type: 3}
-  cursorCardHover: {fileID: 2800000, guid: 2fd82db8f96ff26448493275fb0189a4, type: 3}
-  cursorCardGrab: {fileID: 2800000, guid: 471bbbd253fd0224eb2d881d7dc54ef1, type: 3}
-  cursorUIClick: {fileID: 2800000, guid: f3d14b296a82221468f274dee92d4744, type: 3}
+  cursorDefault: {fileID: 2800000, guid: 34006a9643f07fb4488dff9867546043, type: 3}
+  cursorHouse: {fileID: 2800000, guid: 0361c76624dff2c498c75e9be8988d30, type: 3}
+  cursorUI: {fileID: 2800000, guid: adb6098edd43aa9499b25c06c1baf735, type: 3}
+  cursorBlocked: {fileID: 2800000, guid: ccee1017db607cc4a88a52ef94666b97, type: 3}
+  cursorCardHover: {fileID: 2800000, guid: 89ef37beb8469274d9afa9e35935e0a3, type: 3}
+  cursorCardGrab: {fileID: 2800000, guid: 621f484aa6c1dfe469c9b96a34e1859a, type: 3}
+  cursorUIClick: {fileID: 2800000, guid: 62271bee9a5e50f489769b9a8bead87a, type: 3}
   hotspot: {x: 0, y: 0}
   cursorMode: 0
   hideSystemCursor: 0

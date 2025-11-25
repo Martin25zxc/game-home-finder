@@ -12,6 +12,10 @@ public class FinishGameHandler : MonoBehaviour
     // ToDo revisar por que se buguea al volver a jugar
     [SerializeField] private bool pauseOnEnd = false;
 
+    [SerializeField] private GameObject animationToDestroy;
+    // tag a destruir
+    [SerializeField] private string tagToDestroy;
+
     [Header("Meta")]
     // LABEL
     [SerializeField] private TextMeshProUGUI TargetAmountText;
@@ -22,6 +26,8 @@ public class FinishGameHandler : MonoBehaviour
 
     private IEnumerator Start()
     {
+
+        Time.timeScale = 1f;
         while (StatsManager.Instance == null)
             yield return null;
 
@@ -52,7 +58,18 @@ public class FinishGameHandler : MonoBehaviour
             timer.StopTimer();
 
         if (victoryPanel != null) victoryPanel.SetActive(true);
-        if (pauseOnEnd) Time.timeScale = 0f;
+        if (pauseOnEnd)
+        {
+            // linea nueva a probar
+            Destroy(animationToDestroy);
+            GameObject[] objetos = GameObject.FindGameObjectsWithTag(tagToDestroy);
+            foreach (GameObject obj in objetos)
+            {
+                Destroy(obj);
+            }
+
+            Time.timeScale = 0f;
+        }
     }
 
     private void TriggerLose()

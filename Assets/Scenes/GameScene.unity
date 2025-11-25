@@ -5696,7 +5696,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d529e9ae29227ed44a67068904c9c45e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  musicClip: {fileID: 8300000, guid: 401d97644714e914db293292d3d3e004, type: 3}
+  musicClip: {fileID: 8300000, guid: b1aec67b49297ae438eb64b940cbd528, type: 3}
   playOnStart: 1
   loop: 1
   volume01: 0.074
@@ -16747,7 +16747,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   victoryPanel: {fileID: 2054760173}
   losePanel: {fileID: 1132467036}
-  pauseOnEnd: 0
+  pauseOnEnd: 1
+  animationToDestroy: {fileID: 203464846}
+  tagToDestroy: increaseFlyer
   TargetAmountText: {fileID: 154011550}
   TargetBalanceToWin: 100000
   faceManager: {fileID: 458141223987573128}

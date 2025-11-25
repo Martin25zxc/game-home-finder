@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2178753089258461635}
   m_Layer: 5
   m_Name: CashUIImage
-  m_TagString: Untagged
+  m_TagString: increaseFlyer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

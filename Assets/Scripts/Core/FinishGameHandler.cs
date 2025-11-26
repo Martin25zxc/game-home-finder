@@ -23,6 +23,7 @@ public class FinishGameHandler : MonoBehaviour
 
     [Header("Face reaction")]
     [SerializeField] FaceManager faceManager;
+    
 
     private IEnumerator Start()
     {
@@ -53,34 +54,39 @@ public class FinishGameHandler : MonoBehaviour
 
     private void TriggerVictory()
     { // detener el timer global
-        var timer = FindFirstObjectByType<GameCountdownTimer>();
-        if (timer != null)
-            timer.StopTimer();
+        // var timer = FindFirstObjectByType<GameCountdownTimer>();
+        // if (timer != null)
+        //     timer.StopTimer();
 
-        if (victoryPanel != null) victoryPanel.SetActive(true);
-        if (pauseOnEnd)
-        {
-            // linea nueva a probar
-            Destroy(animationToDestroy);
-            GameObject[] objetos = GameObject.FindGameObjectsWithTag(tagToDestroy);
-            foreach (GameObject obj in objetos)
-            {
-                Destroy(obj);
-            }
+        // if (victoryPanel != null) victoryPanel.SetActive(true);
+        // if (pauseOnEnd)
+        // {
+        //     // linea nueva a probar
+        //     Destroy(animationToDestroy);
+        //     GameObject[] objetos = GameObject.FindGameObjectsWithTag(tagToDestroy);
+        //     foreach (GameObject obj in objetos)
+        //     {
+        //         Destroy(obj);
+        //     }
 
-            Time.timeScale = 0f;
-        }
+        //     Time.timeScale = 0f;
+        // }
+        FinishManager.finalResult = 1;
+        SceneManager.LoadScene("FinishScene");
     }
 
     private void TriggerLose()
     {
         // detener el timer global
-        var timer = FindFirstObjectByType<GameCountdownTimer>();
-        if (timer != null)
-            timer.StopTimer();
+        // var timer = FindFirstObjectByType<GameCountdownTimer>();
+        // if (timer != null)
+        //     timer.StopTimer();
 
-        if (losePanel != null) losePanel.SetActive(true);
-        if (pauseOnEnd) Time.timeScale = 0f;
+        // if (losePanel != null) losePanel.SetActive(true);
+        // if (pauseOnEnd) Time.timeScale = 0f;
+
+        FinishManager.finalResult = 3;
+        SceneManager.LoadScene("FinishScene");
     }
 
     public void Continue()

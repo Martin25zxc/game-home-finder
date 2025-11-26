@@ -59,6 +59,8 @@ public class GameCountdownTimer : MonoBehaviour
 
     private void TriggerLose()
     {
+        FinishManager.finalResult = 2;
+        SceneManager.LoadScene("FinishScene");
         if (finished) return;
         finished = true;
         running = false;

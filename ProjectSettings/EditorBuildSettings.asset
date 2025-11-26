@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CreditsScene.unity
     guid: 7bb2f25fd909e024f8f2a0db15c5513c
+  - enabled: 1
+    path: Assets/Scenes/FinishScene.unity
+    guid: d42a39a227f6bcf478c23597ce5585c0
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
